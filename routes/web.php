@@ -17,6 +17,9 @@ use App\Http\Controllers\SearchController;
 use App\Http\Controllers\FeedController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\NurseryProfileController;
+use App\Http\Controllers\ListingController;
+use App\Http\Controllers\ExchangeRequestController;
+use App\Http\Controllers\AdoptionRequestController;
 use App\Http\Middleware\AdminMiddleware;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
@@ -93,6 +96,31 @@ Route::middleware('auth')->group(function () {
     Route::post('/plants/{plant}/propagations',                    [PropagationController::class, 'store'])->name('propagations.store');
     Route::put('/plants/{plant}/propagations/{propagation}',       [PropagationController::class, 'update'])->name('propagations.update');
     Route::delete('/plants/{plant}/propagations/{propagation}',    [PropagationController::class, 'destroy'])->name('propagations.destroy');
+
+    // ── Feature 6: Plant Marketplace ─────────────────────
+    Route::get('/listings',                              [ListingController::class, 'index'])->name('listings.index');
+    Route::get('/listings/mine',                         [ListingController::class, 'myListings'])->name('listings.mine');
+    Route::get('/listings/create',                       [ListingController::class, 'create'])->name('listings.create');
+    Route::post('/listings',                             [ListingController::class, 'store'])->name('listings.store');
+    Route::get('/listings/{listing}',                    [ListingController::class, 'show'])->name('listings.show');
+    Route::get('/listings/{listing}/edit',               [ListingController::class, 'edit'])->name('listings.edit');
+    Route::put('/listings/{listing}',                    [ListingController::class, 'update'])->name('listings.update');
+    Route::delete('/listings/{listing}',                 [ListingController::class, 'destroy'])->name('listings.destroy');
+    Route::delete('/listings/{listing}/images/{image}',  [ListingController::class, 'destroyImage'])->name('listings.images.destroy');
+
+    // ── Feature 7: Plant & Seed Exchange ─────────────────
+    Route::get('/exchanges',                             [ExchangeRequestController::class, 'index'])->name('exchanges.index');
+    Route::post('/listings/{listing}/exchanges',         [ExchangeRequestController::class, 'store'])->name('exchanges.store');
+    Route::patch('/exchanges/{exchangeRequest}/accept',  [ExchangeRequestController::class, 'accept'])->name('exchanges.accept');
+    Route::patch('/exchanges/{exchangeRequest}/decline', [ExchangeRequestController::class, 'decline'])->name('exchanges.decline');
+    Route::delete('/exchanges/{exchangeRequest}',        [ExchangeRequestController::class, 'destroy'])->name('exchanges.destroy');
+
+    // ── Feature 17: Plant Adoption & Rehoming ────────────
+    Route::get('/adoptions',                             [AdoptionRequestController::class, 'index'])->name('adoptions.index');
+    Route::post('/listings/{listing}/adoptions',         [AdoptionRequestController::class, 'store'])->name('adoptions.store');
+    Route::patch('/adoptions/{adoptionRequest}/accept',  [AdoptionRequestController::class, 'accept'])->name('adoptions.accept');
+    Route::patch('/adoptions/{adoptionRequest}/decline', [AdoptionRequestController::class, 'decline'])->name('adoptions.decline');
+    Route::delete('/adoptions/{adoptionRequest}',        [AdoptionRequestController::class, 'destroy'])->name('adoptions.destroy');
 
     // ── Feature 3: Community Interaction ─────────────────
     Route::post('/posts/{post}/like',              [LikeController::class, 'toggle'])->name('posts.like');

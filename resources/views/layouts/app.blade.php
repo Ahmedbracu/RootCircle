@@ -87,6 +87,40 @@
                         <i class="bi bi-collection"></i> My Garden
                     </a>
                 </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle {{ request()->routeIs('listings.*') || request()->routeIs('exchanges.*') || request()->routeIs('adoptions.*') ? 'fw-bold' : '' }}"
+                       href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-shop"></i> Marketplace
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown-item" href="{{ route('listings.index') }}">
+                                <i class="bi bi-grid me-2 text-rc"></i>Browse Marketplace
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="{{ route('listings.create') }}">
+                                <i class="bi bi-plus-circle me-2 text-rc"></i>Create Listing
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="{{ route('listings.mine') }}">
+                                <i class="bi bi-tag me-2 text-rc"></i>My Listings
+                            </a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <a class="dropdown-item" href="{{ route('exchanges.index') }}">
+                                <i class="bi bi-arrow-left-right me-2 text-rc"></i>Exchanges
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="{{ route('adoptions.index') }}">
+                                <i class="bi bi-heart me-2 text-rc"></i>Adoptions
+                            </a>
+                        </li>
+                    </ul>
+                </li>
                 @if(auth()->user()?->role === 'admin')
                 <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('admin.*') ? 'fw-bold' : '' }}"

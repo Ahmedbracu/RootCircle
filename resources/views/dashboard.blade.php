@@ -100,6 +100,34 @@
         </div>
     </div>
 
+    {{-- ── Feature 6, 7 & 17 cards ─────────────────────────── --}}
+    <div class="col-md-4">
+        <div class="card h-100 p-4 text-center d-flex flex-column">
+            <div style="font-size:2.5rem;">🛍️</div>
+            <h5 class="mt-2 fw-bold text-rc">Plant Marketplace</h5>
+            <p class="text-muted small flex-grow-1">Create, edit, and browse plant or seed listings.</p>
+            <a href="{{ route('listings.index') }}" class="btn btn-rc">Browse Marketplace</a>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 p-4 text-center d-flex flex-column">
+            <div style="font-size:2.5rem;">🔄</div>
+            <h5 class="mt-2 fw-bold text-rc">Plant & Seed Exchange</h5>
+            <p class="text-muted small flex-grow-1">Send, accept, or decline plant and seed trade offers.</p>
+            <a href="{{ route('exchanges.index') }}" class="btn btn-rc">Manage Exchanges</a>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 p-4 text-center d-flex flex-column">
+            <div style="font-size:2.5rem;">🏡</div>
+            <h5 class="mt-2 fw-bold text-rc">Plant Adoption</h5>
+            <p class="text-muted small flex-grow-1">List plants for rehoming and manage adoption requests.</p>
+            <a href="{{ route('adoptions.index') }}" class="btn btn-rc">Adoption Hub</a>
+        </div>
+    </div>
+
     {{-- ── Recent plants preview ──────────────────────────── --}}
     @if($recentPlants->isNotEmpty())
     <div class="col-12">
