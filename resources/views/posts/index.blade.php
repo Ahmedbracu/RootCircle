@@ -91,13 +91,19 @@
                                 data-bs-toggle="collapse" data-bs-target="#comments-{{ $post->id }}">
                             <i class="bi bi-chat me-1"></i>{{ $post->comments()->count() }}
                         </button>
-                        <!-- Delete (own posts only) -->
+                        <!-- Delete (own posts only) or Report (other users' posts) -->
                         @if($post->user_id === auth()->id())
                             <form method="POST" action="{{ route('posts.destroy', $post) }}" class="ms-auto"
                                   onsubmit="return confirm('Delete this post?')">
                                 @csrf @method('DELETE')
                                 <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
                             </form>
+                        @else
+                            <button type="button" class="btn btn-sm btn-outline-secondary ms-auto"
+                                    title="Report post"
+                                    onclick="openReportModal('post', {{ $post->id }})">
+                                <i class="bi bi-flag"></i>
+                            </button>
                         @endif
                     </div>
 
@@ -136,10 +142,39 @@
         {{ $posts->links() }}
     </div>
 @endif
+
+<!-- Report Modal -->
+<div class="modal fade" id="reportModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <form method="POST" action="{{ route('reports.store') }}" class="modal-content">
+            @csrf
+            <input type="hidden" name="reportable_type" id="reportable_type" value="post">
+            <input type="hidden" name="reportable_id" id="reportable_id" value="">
+            <div class="modal-header">
+                <h5 class="modal-title text-rc fw-bold"><i class="bi bi-flag me-2"></i>Report Content</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <label class="form-label fw-semibold">Reason *</label>
+                <textarea name="reason" rows="3" class="form-control" required maxlength="1000"
+                          placeholder="Why are you reporting this content?"></textarea>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-danger btn-sm">Submit Report</button>
+            </div>
+        </form>
+    </div>
+</div>
 @endsection
 
 @push('scripts')
 <script>
+function openReportModal(type, id) {
+    document.getElementById('reportable_type').value = type;
+    document.getElementById('reportable_id').value = id;
+    new bootstrap.Modal(document.getElementById('reportModal')).show();
+}
 function toggleLike(postId, btn) {
     fetch(`/posts/${postId}/like`, {
         method: 'POST',

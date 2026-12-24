@@ -28,6 +28,18 @@
                             <a href="{{ route('profile.edit') }}" class="btn btn-light btn-sm">
                                 <i class="bi bi-pencil"></i> Edit Profile
                             </a>
+                            @if($user->role !== 'admin')
+                                <a href="{{ route('nursery.apply') }}" class="btn btn-outline-light btn-sm">
+                                    <i class="bi bi-shop me-1"></i>
+                                    @if($user->nurseryProfile?->verified)
+                                        Verified Nursery ✓
+                                    @elseif($user->nurseryProfile)
+                                        Nursery Pending
+                                    @else
+                                        Nursery Verification
+                                    @endif
+                                </a>
+                            @endif
                         @else
                             @php $isFollowing = auth()->user()->following()->where('following_id', $user->id)->exists(); @endphp
                             <form method="POST" action="{{ route('users.follow', $user) }}">
@@ -36,6 +48,13 @@
                                     {{ $isFollowing ? '✓ Following' : '+ Follow' }}
                                 </button>
                             </form>
+                            @if($user->role !== 'admin')
+                                <button type="button" class="btn btn-sm btn-outline-light"
+                                        data-bs-toggle="modal" data-bs-target="#reportUserModal"
+                                        title="Report User">
+                                    <i class="bi bi-flag"></i>
+                                </button>
+                            @endif
                         @endif
                     </div>
                 </div>
@@ -76,9 +95,16 @@
 
                 <!-- Gardening interests -->
                 <h6 class="fw-bold text-rc"><i class="bi bi-flower1 me-1"></i>Gardening Interests</h6>
-                @if($user->gardening_interests && count($user->gardening_interests) > 0)
+                @php
+                    $interests = is_array($user->gardening_interests)
+                        ? $user->gardening_interests
+                        : (is_string($user->gardening_interests) && $user->gardening_interests !== ''
+                            ? array_filter(array_map('trim', explode(',', $user->gardening_interests)))
+                            : []);
+                @endphp
+                @if(count($interests) > 0)
                     <div class="d-flex flex-wrap gap-2">
-                        @foreach($user->gardening_interests as $interest)
+                        @foreach($interests as $interest)
                             <span class="badge bg-rc-light text-rc px-3 py-2 rounded-pill">
                                 🌿 {{ trim($interest) }}
                             </span>
@@ -127,4 +153,29 @@
 
     </div>
 </div>
+
+@if($user->id !== auth()->id() && $user->role !== 'admin')
+<div class="modal fade" id="reportUserModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <form method="POST" action="{{ route('reports.store') }}" class="modal-content">
+            @csrf
+            <input type="hidden" name="reportable_type" value="user">
+            <input type="hidden" name="reportable_id" value="{{ $user->id }}">
+            <div class="modal-header">
+                <h5 class="modal-title text-rc fw-bold"><i class="bi bi-flag me-2"></i>Report {{ $user->name }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <label class="form-label fw-semibold">Reason *</label>
+                <textarea name="reason" rows="3" class="form-control" required maxlength="1000"
+                          placeholder="Why are you reporting this user?"></textarea>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-danger btn-sm">Submit Report</button>
+            </div>
+        </form>
+    </div>
+</div>
+@endif
 @endsection

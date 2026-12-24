@@ -10,6 +10,29 @@
     <a href="{{ route('admin.dashboard') }}" class="btn btn-secondary btn-sm">← Back</a>
 </div>
 
+{{-- Search & Filter --}}
+<form method="GET" action="{{ route('admin.users') }}" class="card p-3 mb-3">
+    <div class="row g-2 align-items-center">
+        <div class="col-md-6">
+            <input type="text" name="search" value="{{ request('search') }}"
+                   class="form-control form-control-sm" placeholder="Search by name or email...">
+        </div>
+        <div class="col-md-3">
+            <select name="role" class="form-select form-select-sm">
+                <option value="">All roles</option>
+                <option value="user" {{ request('role') === 'user' ? 'selected' : '' }}>User</option>
+                <option value="nursery" {{ request('role') === 'nursery' ? 'selected' : '' }}>Nursery</option>
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-rc btn-sm flex-grow-1">Filter</button>
+            @if(request()->hasAny(['search', 'role']))
+                <a href="{{ route('admin.users') }}" class="btn btn-outline-secondary btn-sm">Reset</a>
+            @endif
+        </div>
+    </div>
+</form>
+
 <div class="card">
     <div class="card-body p-0">
         <div class="table-responsive">
@@ -22,7 +45,7 @@
                         <th>Posts</th>
                         <th>Role</th>
                         <th>Joined</th>
-                        <th>Action</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -42,14 +65,21 @@
                         <td class="text-muted small">{{ $user->location ?? '—' }}</td>
                         <td>{{ $user->posts()->count() }}</td>
                         <td>
-                            <span class="badge bg-rc-light text-rc">{{ $user->role }}</span>
+                            <form method="POST" action="{{ route('admin.users.role', $user) }}" class="d-flex align-items-center gap-1">
+                                @csrf @method('PATCH')
+                                <select name="role" class="form-select form-select-sm" style="width:auto;"
+                                        onchange="this.form.submit()">
+                                    <option value="user" {{ $user->role === 'user' ? 'selected' : '' }}>user</option>
+                                    <option value="nursery" {{ $user->role === 'nursery' ? 'selected' : '' }}>nursery</option>
+                                </select>
+                            </form>
                         </td>
                         <td class="text-muted small">{{ $user->created_at->format('d M Y') }}</td>
                         <td>
                             <form method="POST" action="{{ route('admin.users.delete', $user) }}"
-                                  onsubmit="return confirm('Delete {{ $user->name }}? This cannot be undone.')">
+                                  onsubmit="return confirm('Delete {{ addslashes($user->name) }}? This cannot be undone.')">
                                 @csrf @method('DELETE')
-                                <button class="btn btn-sm btn-outline-danger">
+                                <button class="btn btn-sm btn-outline-danger" title="Delete User">
                                     <i class="bi bi-trash"></i>
                                 </button>
                             </form>

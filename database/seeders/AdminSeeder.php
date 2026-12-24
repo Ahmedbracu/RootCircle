@@ -10,13 +10,20 @@ class AdminSeeder extends Seeder
 {
     public function run(): void
     {
-        User::updateOrCreate(
-            ['email' => 'ahmedchad27@gmail.com'],
+        // Demote any previous admin accounts to regular users instead of deleting them
+        User::where('role', 'admin')
+            ->where('email', '!=', 'adminahmed27@gmail.com')
+            ->update(['role' => 'user']);
+
+        $admin = User::updateOrCreate(
+            ['email' => 'adminahmed27@gmail.com'],
             [
                 'name'     => 'Admin',
-                'password' => Hash::make('Z123456@a'),
-                'role'     => 'admin',
+                'password' => Hash::make('bhalo_hoye_jaw'),
             ]
         );
+
+        $admin->role = 'admin';
+        $admin->save();
     }
 }

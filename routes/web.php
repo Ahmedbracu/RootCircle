@@ -15,6 +15,8 @@ use App\Http\Controllers\CareScheduleController;
 use App\Http\Controllers\PropagationController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\FeedController;
+use App\Http\Controllers\ReportController;
+use App\Http\Controllers\NurseryProfileController;
 use App\Http\Middleware\AdminMiddleware;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
@@ -101,12 +103,23 @@ Route::middleware('auth')->group(function () {
     Route::post('/users/{user}/follow',            [FollowController::class, 'toggle'])->name('users.follow');
     Route::get('/users/{user}/profile',            [ProfileController::class, 'showUser'])->name('users.profile');
 
+    // ── Reports & Nursery Verification Application ────────
+    Route::post('/reports',      [ReportController::class, 'store'])->name('reports.store');
+    Route::get('/nursery/apply', [NurseryProfileController::class, 'create'])->name('nursery.apply');
+    Route::post('/nursery/apply',[NurseryProfileController::class, 'store'])->name('nursery.store');
+
     // ── Feature 20: Admin Dashboard ──────────────────────
     Route::prefix('admin')->name('admin.')->middleware(AdminMiddleware::class)->group(function () {
-        Route::get('/',             [AdminController::class, 'dashboard'])->name('dashboard');
-        Route::get('/users',        [AdminController::class, 'users'])->name('users');
-        Route::delete('/users/{user}', [AdminController::class, 'deleteUser'])->name('users.delete');
-        Route::get('/posts',        [AdminController::class, 'posts'])->name('posts');
-        Route::delete('/posts/{post}', [AdminController::class, 'deletePost'])->name('posts.delete');
+        Route::get('/',                              [AdminController::class, 'dashboard'])->name('dashboard');
+        Route::get('/users',                         [AdminController::class, 'users'])->name('users');
+        Route::patch('/users/{user}/role',           [AdminController::class, 'updateUserRole'])->name('users.role');
+        Route::delete('/users/{user}',               [AdminController::class, 'deleteUser'])->name('users.delete');
+        Route::get('/posts',                         [AdminController::class, 'posts'])->name('posts');
+        Route::delete('/posts/{post}',               [AdminController::class, 'deletePost'])->name('posts.delete');
+        Route::get('/reports',                       [AdminController::class, 'reports'])->name('reports');
+        Route::post('/reports/{report}/resolve',     [AdminController::class, 'resolveReport'])->name('reports.resolve');
+        Route::get('/nurseries',                     [AdminController::class, 'nurseries'])->name('nurseries');
+        Route::post('/nurseries/{nursery}/verify',   [AdminController::class, 'verifyNursery'])->name('nurseries.verify');
+        Route::post('/nurseries/{nursery}/reject',   [AdminController::class, 'rejectNursery'])->name('nurseries.reject');
     });
 });
