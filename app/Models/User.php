@@ -85,6 +85,16 @@ class User extends Authenticatable
         return $this->hasMany(Listing::class);
     }
 
+    public function exchangeRequests()
+    {
+        return $this->hasMany(ExchangeRequest::class, 'requester_id');
+    }
+
+    public function adoptionRequests()
+    {
+        return $this->hasMany(AdoptionRequest::class, 'requester_id');
+    }
+
     // ── Messaging ─────────────────────────────────────────────
     public function sentMessages()
     {
