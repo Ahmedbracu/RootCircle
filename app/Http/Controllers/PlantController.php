@@ -55,12 +55,12 @@ class PlantController extends Controller
             ->with('success', 'Plant added to your collection! 🌱');
     }
 
-    // ── Show a single plant + its growth log, care & propagations ──
+    // ── Show a single plant + its growth log, care, propagations & health cases ──
     public function show(Plant $plant): View
     {
         $this->authorisePlant($plant);
 
-        $plant->load(['careSchedules', 'propagations']);
+        $plant->load(['careSchedules', 'propagations', 'healthCases' => fn ($q) => $q->withCount(['updates', 'replies'])->latest()]);
 
         $growthLogs = $plant->growthLogs()
             ->orderBy('logged_at', 'desc')

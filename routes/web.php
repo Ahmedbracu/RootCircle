@@ -17,6 +17,10 @@ use App\Http\Controllers\SearchController;
 use App\Http\Controllers\FeedController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\NurseryProfileController;
+use App\Http\Controllers\NurseryReviewController;
+use App\Http\Controllers\HealthCaseController;
+use App\Http\Controllers\HealthCaseUpdateController;
+use App\Http\Controllers\HealthCaseReplyController;
 use App\Http\Controllers\ListingController;
 use App\Http\Controllers\ExchangeRequestController;
 use App\Http\Controllers\AdoptionRequestController;
@@ -131,10 +135,36 @@ Route::middleware('auth')->group(function () {
     Route::post('/users/{user}/follow',            [FollowController::class, 'toggle'])->name('users.follow');
     Route::get('/users/{user}/profile',            [ProfileController::class, 'showUser'])->name('users.profile');
 
-    // ── Reports & Nursery Verification Application ────────
+    // ── Feature 13: Nursery Management & Verification ─────
+    Route::get('/nurseries',                       [NurseryProfileController::class, 'index'])->name('nurseries.index');
+    Route::get('/nurseries/{nursery}',             [NurseryProfileController::class, 'show'])->name('nurseries.show');
+    Route::get('/nursery/apply',                   [NurseryProfileController::class, 'create'])->name('nursery.apply');
+    Route::post('/nursery/apply',                  [NurseryProfileController::class, 'store'])->name('nursery.store');
+    Route::get('/nursery/manage',                  [NurseryProfileController::class, 'manage'])->name('nursery.manage');
+    Route::put('/nursery/manage',                  [NurseryProfileController::class, 'update'])->name('nursery.update');
+    Route::post('/nursery/request-verification',   [NurseryProfileController::class, 'requestVerification'])->name('nursery.verify-request');
+
+    // ── Feature 14: Nursery Ratings & Reviews ─────────────
+    Route::post('/nurseries/{nursery}/reviews',              [NurseryReviewController::class, 'store'])->name('nurseries.reviews.store');
+    Route::put('/nurseries/{nursery}/reviews/{review}',      [NurseryReviewController::class, 'update'])->name('nurseries.reviews.update');
+    Route::delete('/nurseries/{nursery}/reviews/{review}',   [NurseryReviewController::class, 'destroy'])->name('nurseries.reviews.destroy');
+
+    // ── Feature 18: Plant Health Case Reporting ───────────
+    Route::get('/health-cases',                                    [HealthCaseController::class, 'index'])->name('health-cases.index');
+    Route::get('/health-cases/create',                             [HealthCaseController::class, 'create'])->name('health-cases.create');
+    Route::post('/health-cases',                                   [HealthCaseController::class, 'store'])->name('health-cases.store');
+    Route::get('/health-cases/{healthCase}',                       [HealthCaseController::class, 'show'])->name('health-cases.show');
+    Route::get('/health-cases/{healthCase}/edit',                  [HealthCaseController::class, 'edit'])->name('health-cases.edit');
+    Route::put('/health-cases/{healthCase}',                       [HealthCaseController::class, 'update'])->name('health-cases.update');
+    Route::patch('/health-cases/{healthCase}/status',              [HealthCaseController::class, 'updateStatus'])->name('health-cases.status');
+    Route::delete('/health-cases/{healthCase}',                    [HealthCaseController::class, 'destroy'])->name('health-cases.destroy');
+    Route::post('/health-cases/{healthCase}/updates',              [HealthCaseUpdateController::class, 'store'])->name('health-cases.updates.store');
+    Route::delete('/health-cases/{healthCase}/updates/{update}',   [HealthCaseUpdateController::class, 'destroy'])->name('health-cases.updates.destroy');
+    Route::post('/health-cases/{healthCase}/replies',              [HealthCaseReplyController::class, 'store'])->name('health-cases.replies.store');
+    Route::delete('/health-cases/{healthCase}/replies/{reply}',    [HealthCaseReplyController::class, 'destroy'])->name('health-cases.replies.destroy');
+
+    // ── Reports ───────────────────────────────────────────
     Route::post('/reports',      [ReportController::class, 'store'])->name('reports.store');
-    Route::get('/nursery/apply', [NurseryProfileController::class, 'create'])->name('nursery.apply');
-    Route::post('/nursery/apply',[NurseryProfileController::class, 'store'])->name('nursery.store');
 
     // ── Feature 20: Admin Dashboard ──────────────────────
     Route::prefix('admin')->name('admin.')->middleware(AdminMiddleware::class)->group(function () {

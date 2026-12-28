@@ -66,7 +66,7 @@
                     </li>
                 </ul>
 
-                <div class="d-flex gap-2">
+                <div class="d-flex gap-2 mb-2">
                     <a href="{{ route('plants.edit', $plant) }}" class="btn btn-rc btn-sm flex-grow-1">
                         <i class="bi bi-pencil me-1"></i>Edit Plant
                     </a>
@@ -79,6 +79,23 @@
                         </button>
                     </form>
                 </div>
+                <a href="{{ route('health-cases.create', ['plant_id' => $plant->id]) }}"
+                   class="btn btn-outline-warning btn-sm w-100">
+                    <i class="bi bi-heart-pulse me-1"></i>Report Health Issue
+                </a>
+                @if($plant->healthCases->isNotEmpty())
+                    <hr class="my-3">
+                    <div class="small fw-bold text-rc mb-2">
+                        <i class="bi bi-clipboard2-pulse me-1"></i>Health Cases ({{ $plant->healthCases->count() }})
+                    </div>
+                    @foreach($plant->healthCases->take(3) as $hc)
+                        <a href="{{ route('health-cases.show', $hc) }}"
+                           class="d-flex justify-content-between align-items-center text-decoration-none small p-2 bg-rc-light rounded mb-1">
+                            <span class="text-rc text-truncate me-2">{{ $hc->title }}</span>
+                            <span class="badge bg-{{ $hc->status === 'open' ? 'warning text-dark' : 'success' }}">{{ ucfirst($hc->status) }}</span>
+                        </a>
+                    @endforeach
+                @endif
             </div>
         </div>
     </div>

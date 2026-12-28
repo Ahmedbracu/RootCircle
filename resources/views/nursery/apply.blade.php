@@ -12,10 +12,13 @@
             </div>
             <div class="card-body p-4">
                 @if($nursery && $nursery->verified)
-                    <div class="alert alert-success mb-0">
+                    <div class="alert alert-success mb-3">
                         <i class="bi bi-patch-check-fill me-2"></i>
                         Your nursery <strong>{{ $nursery->nursery_name }}</strong> is already verified!
                     </div>
+                    <a href="{{ route('nursery.manage') }}" class="btn btn-rc">
+                        <i class="bi bi-gear me-1"></i>Manage Nursery Details
+                    </a>
                 @else
                     @if($nursery && !$nursery->verified)
                         <div class="alert alert-warning">
