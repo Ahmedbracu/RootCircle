@@ -100,6 +100,16 @@ class User extends Authenticatable
         return $this->hasMany(AdoptionRequest::class, 'requester_id');
     }
 
+    public function plantRequests()
+    {
+        return $this->hasMany(PlantRequest::class, 'requester_id');
+    }
+
+    public function plantRequestResponses()
+    {
+        return $this->hasMany(PlantRequestResponse::class, 'responder_id');
+    }
+
     // ── Messaging ─────────────────────────────────────────────
     public function sentMessages()
     {
@@ -111,10 +121,20 @@ class User extends Authenticatable
         return $this->hasMany(Message::class, 'receiver_id');
     }
 
+    public function unreadMessagesCount(): int
+    {
+        return $this->receivedMessages()->whereNull('read_at')->count();
+    }
+
     // ── Notifications ─────────────────────────────────────────
     public function appNotifications()
     {
         return $this->hasMany(AppNotification::class);
+    }
+
+    public function unreadNotificationsCount(): int
+    {
+        return $this->appNotifications()->whereNull('read_at')->count();
     }
 
     // ── Health ────────────────────────────────────────────────

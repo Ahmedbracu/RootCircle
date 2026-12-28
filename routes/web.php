@@ -24,6 +24,10 @@ use App\Http\Controllers\HealthCaseReplyController;
 use App\Http\Controllers\ListingController;
 use App\Http\Controllers\ExchangeRequestController;
 use App\Http\Controllers\AdoptionRequestController;
+use App\Http\Controllers\PlantRequestController;
+use App\Http\Controllers\PlantRequestResponseController;
+use App\Http\Controllers\MessageController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Middleware\AdminMiddleware;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
@@ -125,6 +129,34 @@ Route::middleware('auth')->group(function () {
     Route::patch('/adoptions/{adoptionRequest}/accept',  [AdoptionRequestController::class, 'accept'])->name('adoptions.accept');
     Route::patch('/adoptions/{adoptionRequest}/decline', [AdoptionRequestController::class, 'decline'])->name('adoptions.decline');
     Route::delete('/adoptions/{adoptionRequest}',        [AdoptionRequestController::class, 'destroy'])->name('adoptions.destroy');
+
+    // ── Feature 8: Plant Request System ──────────────────
+    Route::get('/plant-requests',                                      [PlantRequestController::class, 'index'])->name('plant-requests.index');
+    Route::get('/plant-requests/create',                               [PlantRequestController::class, 'create'])->name('plant-requests.create');
+    Route::post('/plant-requests',                                     [PlantRequestController::class, 'store'])->name('plant-requests.store');
+    Route::get('/plant-requests/{plantRequest}',                       [PlantRequestController::class, 'show'])->name('plant-requests.show');
+    Route::get('/plant-requests/{plantRequest}/edit',                  [PlantRequestController::class, 'edit'])->name('plant-requests.edit');
+    Route::put('/plant-requests/{plantRequest}',                       [PlantRequestController::class, 'update'])->name('plant-requests.update');
+    Route::patch('/plant-requests/{plantRequest}/status',              [PlantRequestController::class, 'updateStatus'])->name('plant-requests.status');
+    Route::delete('/plant-requests/{plantRequest}',                    [PlantRequestController::class, 'destroy'])->name('plant-requests.destroy');
+    Route::post('/plant-requests/{plantRequest}/responses',            [PlantRequestResponseController::class, 'store'])->name('plant-requests.responses.store');
+    Route::patch('/plant-request-responses/{response}/accept',         [PlantRequestResponseController::class, 'accept'])->name('plant-requests.responses.accept');
+    Route::patch('/plant-request-responses/{response}/decline',        [PlantRequestResponseController::class, 'decline'])->name('plant-requests.responses.decline');
+    Route::delete('/plant-request-responses/{response}',               [PlantRequestResponseController::class, 'destroy'])->name('plant-requests.responses.destroy');
+
+    // ── Feature 15: Private Messaging ────────────────────
+    Route::get('/messages',                 [MessageController::class, 'index'])->name('messages.index');
+    Route::get('/messages/{user}',          [MessageController::class, 'show'])->name('messages.show');
+    Route::post('/messages/{user}',         [MessageController::class, 'store'])->name('messages.store');
+    Route::delete('/messages/{message}',    [MessageController::class, 'destroy'])->name('messages.destroy');
+
+    // ── Feature 19: Notifications & Updates ──────────────
+    Route::get('/notifications',                              [NotificationController::class, 'index'])->name('notifications.index');
+    Route::patch('/notifications/mark-all-read',              [NotificationController::class, 'markAllRead'])->name('notifications.read-all');
+    Route::delete('/notifications/clear-read',                [NotificationController::class, 'clearRead'])->name('notifications.clear-read');
+    Route::get('/notifications/{notification}/visit',         [NotificationController::class, 'visit'])->name('notifications.visit');
+    Route::patch('/notifications/{notification}/read',        [NotificationController::class, 'markRead'])->name('notifications.read');
+    Route::delete('/notifications/{notification}',            [NotificationController::class, 'destroy'])->name('notifications.destroy');
 
     // ── Feature 3: Community Interaction ─────────────────
     Route::post('/posts/{post}/like',              [LikeController::class, 'toggle'])->name('posts.like');

@@ -1,6 +1,7 @@
 <?php
 namespace App\Http\Controllers;
 
+use App\Models\AppNotification;
 use App\Models\Post;
 use App\Models\Comment;
 use Illuminate\Http\Request;
@@ -16,6 +17,13 @@ class CommentController extends Controller
             'user_id' => Auth::id(),
             'body'    => $request->body,
         ]);
+
+        AppNotification::notify(
+            $post->user_id,
+            'post_commented',
+            Auth::user()->name . ' commented on your post.',
+            route('feed.index', ['tab' => 'discover'])
+        );
 
         return back()->with('success', 'Comment added!');
     }

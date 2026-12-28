@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AppNotification;
 use App\Models\Comment;
 use App\Models\NurseryProfile;
 use App\Models\Post;
@@ -214,12 +215,22 @@ class AdminController extends Controller
             $nursery->user->save();
         }
 
+        if ($nursery->user_id) {
+            AppNotification::notify(
+                $nursery->user_id,
+                'nursery_verified',
+                "Your nursery \"{$nursery->nursery_name}\" has been verified!",
+                route('nurseries.show', $nursery)
+            );
+        }
+
         return back()->with('success', "{$nursery->nursery_name} has been verified!");
     }
 
     public function rejectNursery(NurseryProfile $nursery): RedirectResponse
     {
         $name = $nursery->nursery_name;
+        $ownerId = $nursery->user_id;
 
         if ($nursery->verified) {
             $nursery->update([
@@ -232,10 +243,28 @@ class AdminController extends Controller
                 $nursery->user->save();
             }
 
+            if ($ownerId) {
+                AppNotification::notify(
+                    $ownerId,
+                    'nursery_rejected',
+                    "Verification was revoked for your nursery \"{$name}\".",
+                    route('nursery.manage')
+                );
+            }
+
             return back()->with('success', "Verification revoked for {$name}.");
         }
 
         $nursery->delete();
+
+        if ($ownerId) {
+            AppNotification::notify(
+                $ownerId,
+                'nursery_rejected',
+                "Your nursery verification request for \"{$name}\" was declined.",
+                route('nursery.apply')
+            );
+        }
 
         return back()->with('success', "Verification request for {$name} was rejected.");
     }

@@ -53,6 +53,9 @@
                                     {{ $isFollowing ? '✓ Following' : '+ Follow' }}
                                 </button>
                             </form>
+                            <a href="{{ route('messages.show', $user) }}" class="btn btn-sm btn-outline-light" title="Send Message">
+                                <i class="bi bi-envelope"></i>
+                            </a>
                             @if($user->role !== 'admin')
                                 <button type="button" class="btn btn-sm btn-outline-light"
                                         data-bs-toggle="modal" data-bs-target="#reportUserModal"

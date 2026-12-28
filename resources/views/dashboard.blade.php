@@ -128,6 +128,48 @@
         </div>
     </div>
 
+    {{-- ── Feature 8, 15 & 19 cards ────────────────────────── --}}
+    @php
+        $dashUnreadMessages = auth()->user()->unreadMessagesCount();
+        $dashUnreadNotifications = auth()->user()->unreadNotificationsCount();
+    @endphp
+    <div class="col-md-4">
+        <div class="card h-100 p-4 text-center d-flex flex-column">
+            <div style="font-size:2.5rem;">🌾</div>
+            <h5 class="mt-2 fw-bold text-rc">Plant Requests</h5>
+            <p class="text-muted small flex-grow-1">Request specific plants or seeds and respond to community needs.</p>
+            <a href="{{ route('plant-requests.index') }}" class="btn btn-rc">View Requests</a>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 p-4 text-center d-flex flex-column">
+            <div style="font-size:2.5rem;">✉️</div>
+            <h5 class="mt-2 fw-bold text-rc">
+                Messages
+                @if($dashUnreadMessages > 0)
+                    <span class="badge bg-danger rounded-pill align-middle fs-6">{{ $dashUnreadMessages }}</span>
+                @endif
+            </h5>
+            <p class="text-muted small flex-grow-1">Send and receive private messages with other members.</p>
+            <a href="{{ route('messages.index') }}" class="btn btn-rc">Open Inbox</a>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 p-4 text-center d-flex flex-column">
+            <div style="font-size:2.5rem;">🔔</div>
+            <h5 class="mt-2 fw-bold text-rc">
+                Notifications
+                @if($dashUnreadNotifications > 0)
+                    <span class="badge bg-warning text-dark rounded-pill align-middle fs-6">{{ $dashUnreadNotifications }}</span>
+                @endif
+            </h5>
+            <p class="text-muted small flex-grow-1">Check likes, comments, requests, and updates in one place.</p>
+            <a href="{{ route('notifications.index') }}" class="btn btn-rc">View Updates</a>
+        </div>
+    </div>
+
     {{-- ── Feature 13, 14 & 18 cards ───────────────────────── --}}
     <div class="col-md-6">
         <div class="card h-100 p-4 text-center d-flex flex-column">
