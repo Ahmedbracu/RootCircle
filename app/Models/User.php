@@ -79,6 +79,11 @@ class User extends Authenticatable
         return $this->hasOne(NurseryProfile::class);
     }
 
+    public function reviews()
+    {
+        return $this->hasMany(Review::class, 'reviewer_id');
+    }
+
     // ── Marketplace ───────────────────────────────────────────
     public function listings()
     {
@@ -116,6 +121,11 @@ class User extends Authenticatable
     public function healthCases()
     {
         return $this->hasMany(HealthCase::class);
+    }
+
+    public function healthCaseReplies()
+    {
+        return $this->hasMany(HealthCaseReply::class);
     }
 
     // ── Reports ───────────────────────────────────────────────

@@ -82,9 +82,21 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('collections.*') || request()->routeIs('plants.*') || request()->routeIs('growth-logs.*') ? 'fw-bold' : '' }}"
+                    <a class="nav-link {{ request()->routeIs('collections.*') || request()->routeIs('plants.*') || request()->routeIs('growth-logs.*') || request()->routeIs('care-schedules.*') || request()->routeIs('propagations.*') ? 'fw-bold' : '' }}"
                        href="{{ route('collections.index') }}">
                         <i class="bi bi-collection"></i> My Garden
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('health-cases.*') ? 'fw-bold' : '' }}"
+                       href="{{ route('health-cases.index') }}">
+                        <i class="bi bi-heart-pulse"></i> Health
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('nurseries.*') || request()->routeIs('nursery.*') ? 'fw-bold' : '' }}"
+                       href="{{ route('nurseries.index') }}">
+                        <i class="bi bi-shop"></i> Nurseries
                     </a>
                 </li>
                 <li class="nav-item dropdown">

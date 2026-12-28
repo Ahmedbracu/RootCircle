@@ -29,7 +29,7 @@
                                 <i class="bi bi-pencil"></i> Edit Profile
                             </a>
                             @if($user->role !== 'admin')
-                                <a href="{{ route('nursery.apply') }}" class="btn btn-outline-light btn-sm">
+                                <a href="{{ $user->nurseryProfile ? route('nursery.manage') : route('nursery.apply') }}" class="btn btn-outline-light btn-sm">
                                     <i class="bi bi-shop me-1"></i>
                                     @if($user->nurseryProfile?->verified)
                                         Verified Nursery ✓
@@ -41,6 +41,11 @@
                                 </a>
                             @endif
                         @else
+                            @if($user->nurseryProfile)
+                                <a href="{{ route('nurseries.show', $user->nurseryProfile) }}" class="btn btn-outline-light btn-sm">
+                                    <i class="bi bi-shop me-1"></i>View Nursery
+                                </a>
+                            @endif
                             @php $isFollowing = auth()->user()->following()->where('following_id', $user->id)->exists(); @endphp
                             <form method="POST" action="{{ route('users.follow', $user) }}">
                                 @csrf

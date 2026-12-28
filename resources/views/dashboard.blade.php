@@ -128,6 +128,36 @@
         </div>
     </div>
 
+    {{-- ── Feature 13, 14 & 18 cards ───────────────────────── --}}
+    <div class="col-md-6">
+        <div class="card h-100 p-4 text-center d-flex flex-column">
+            <div style="font-size:2.5rem;">🏪</div>
+            <h5 class="mt-2 fw-bold text-rc">Nurseries & Reviews</h5>
+            <p class="text-muted small flex-grow-1">Explore verified nurseries, leave ratings & reviews, or manage your business profile.</p>
+            <div class="d-flex justify-content-center gap-2 flex-wrap">
+                <a href="{{ route('nurseries.index') }}" class="btn btn-rc">Browse Nurseries</a>
+                @if(auth()->user()->role !== 'admin')
+                    <a href="{{ auth()->user()->nurseryProfile ? route('nursery.manage') : route('nursery.apply') }}"
+                       class="btn btn-rc-outline">
+                        {{ auth()->user()->nurseryProfile ? 'Manage Mine' : 'Register Nursery' }}
+                    </a>
+                @endif
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card h-100 p-4 text-center d-flex flex-column">
+            <div style="font-size:2.5rem;">🩺</div>
+            <h5 class="mt-2 fw-bold text-rc">Plant Health Cases</h5>
+            <p class="text-muted small flex-grow-1">Diagnose sick plants, post recovery updates, and get advice from growers and nurseries.</p>
+            <div class="d-flex justify-content-center gap-2 flex-wrap">
+                <a href="{{ route('health-cases.index') }}" class="btn btn-rc">Browse Cases</a>
+                <a href="{{ route('health-cases.create') }}" class="btn btn-rc-outline">Report Issue</a>
+            </div>
+        </div>
+    </div>
+
     {{-- ── Recent plants preview ──────────────────────────── --}}
     @if($recentPlants->isNotEmpty())
     <div class="col-12">
