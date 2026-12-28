@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AppNotification;
 use App\Models\ExchangeRequest;
 use App\Models\Listing;
 use Illuminate\Http\RedirectResponse;
@@ -79,6 +80,13 @@ class ExchangeRequestController extends Controller
             'message'      => $validated['message'],
         ]);
 
+        AppNotification::notify(
+            $listing->user_id,
+            'exchange_request',
+            Auth::user()->name . " sent an exchange offer for \"{$listing->title}\".",
+            route('exchanges.index')
+        );
+
         return back()->with('success', 'Exchange offer sent! The owner can now accept or decline it.');
     }
 
@@ -97,8 +105,17 @@ class ExchangeRequestController extends Controller
             return back()->with('error', 'Only pending exchange requests can be accepted.');
         }
 
-        DB::transaction(function () use ($exchangeRequest, $listing): void {
+        $declinedRequesterIds = [];
+
+        DB::transaction(function () use ($exchangeRequest, $listing, &$declinedRequesterIds): void {
             $exchangeRequest->update(['status' => 'accepted']);
+
+            $declinedRequesterIds = $listing->exchangeRequests()
+                ->where('id', '!=', $exchangeRequest->id)
+                ->where('status', 'pending')
+                ->pluck('requester_id')
+                ->unique()
+                ->all();
 
             $listing->exchangeRequests()
                 ->where('id', '!=', $exchangeRequest->id)
@@ -107,6 +124,22 @@ class ExchangeRequestController extends Controller
 
             $listing->update(['status' => 'exchanged']);
         });
+
+        AppNotification::notify(
+            $exchangeRequest->requester_id,
+            'exchange_accepted',
+            Auth::user()->name . " accepted your exchange offer for \"{$listing->title}\"!",
+            route('exchanges.index')
+        );
+
+        foreach ($declinedRequesterIds as $requesterId) {
+            AppNotification::notify(
+                (int) $requesterId,
+                'exchange_declined',
+                "The exchange listing \"{$listing->title}\" was completed with another offer.",
+                route('exchanges.index')
+            );
+        }
 
         return back()->with('success', 'Exchange offer accepted! Other pending offers were declined and the listing is now marked as exchanged.');
     }
@@ -127,6 +160,13 @@ class ExchangeRequestController extends Controller
         }
 
         $exchangeRequest->update(['status' => 'declined']);
+
+        AppNotification::notify(
+            $exchangeRequest->requester_id,
+            'exchange_declined',
+            Auth::user()->name . " declined your exchange offer for \"{$listing->title}\".",
+            route('exchanges.index')
+        );
 
         return back()->with('success', 'Exchange offer declined.');
     }

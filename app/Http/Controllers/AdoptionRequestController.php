@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\AdoptionRequest;
+use App\Models\AppNotification;
 use App\Models\Listing;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -79,6 +80,13 @@ class AdoptionRequestController extends Controller
             'message'      => $validated['message'],
         ]);
 
+        AppNotification::notify(
+            $listing->user_id,
+            'adoption_request',
+            Auth::user()->name . " submitted an adoption request for \"{$listing->title}\".",
+            route('adoptions.index')
+        );
+
         return back()->with('success', 'Adoption request submitted! The owner will review your request.');
     }
 
@@ -97,8 +105,17 @@ class AdoptionRequestController extends Controller
             return back()->with('error', 'Only pending adoption requests can be accepted.');
         }
 
-        DB::transaction(function () use ($adoptionRequest, $listing): void {
+        $declinedRequesterIds = [];
+
+        DB::transaction(function () use ($adoptionRequest, $listing, &$declinedRequesterIds): void {
             $adoptionRequest->update(['status' => 'accepted']);
+
+            $declinedRequesterIds = $listing->adoptionRequests()
+                ->where('id', '!=', $adoptionRequest->id)
+                ->where('status', 'pending')
+                ->pluck('requester_id')
+                ->unique()
+                ->all();
 
             $listing->adoptionRequests()
                 ->where('id', '!=', $adoptionRequest->id)
@@ -107,6 +124,22 @@ class AdoptionRequestController extends Controller
 
             $listing->update(['status' => 'adopted']);
         });
+
+        AppNotification::notify(
+            $adoptionRequest->requester_id,
+            'adoption_accepted',
+            Auth::user()->name . " accepted your adoption request for \"{$listing->title}\"!",
+            route('adoptions.index')
+        );
+
+        foreach ($declinedRequesterIds as $requesterId) {
+            AppNotification::notify(
+                (int) $requesterId,
+                'adoption_declined',
+                "The adoption listing \"{$listing->title}\" was adopted by another grower.",
+                route('adoptions.index')
+            );
+        }
 
         return back()->with('success', 'Adoption request accepted! Other pending requests were declined and the listing is now marked as adopted.');
     }
@@ -127,6 +160,13 @@ class AdoptionRequestController extends Controller
         }
 
         $adoptionRequest->update(['status' => 'declined']);
+
+        AppNotification::notify(
+            $adoptionRequest->requester_id,
+            'adoption_declined',
+            Auth::user()->name . " declined your adoption request for \"{$listing->title}\".",
+            route('adoptions.index')
+        );
 
         return back()->with('success', 'Adoption request declined.');
     }

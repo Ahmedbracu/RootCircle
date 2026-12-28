@@ -100,7 +100,7 @@
                     </a>
                 </li>
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle {{ request()->routeIs('listings.*') || request()->routeIs('exchanges.*') || request()->routeIs('adoptions.*') ? 'fw-bold' : '' }}"
+                    <a class="nav-link dropdown-toggle {{ request()->routeIs('listings.*') || request()->routeIs('exchanges.*') || request()->routeIs('adoptions.*') || request()->routeIs('plant-requests.*') ? 'fw-bold' : '' }}"
                        href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                         <i class="bi bi-shop"></i> Marketplace
                     </a>
@@ -131,6 +131,11 @@
                                 <i class="bi bi-heart me-2 text-rc"></i>Adoptions
                             </a>
                         </li>
+                        <li>
+                            <a class="dropdown-item" href="{{ route('plant-requests.index') }}">
+                                <i class="bi bi-bag-heart me-2 text-rc"></i>Plant Requests
+                            </a>
+                        </li>
                     </ul>
                 </li>
                 @if(auth()->user()?->role === 'admin')
@@ -144,10 +149,36 @@
             </ul>
 
             <ul class="navbar-nav ms-auto align-items-center gap-2">
+                @php
+                    $unreadMessages = auth()->user()->unreadMessagesCount();
+                    $unreadNotifications = auth()->user()->unreadNotificationsCount();
+                @endphp
                 <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('search.*') ? 'fw-bold' : '' }}"
                        href="{{ route('search.index') }}" title="Search">
                         <i class="bi bi-search fs-5"></i>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link position-relative {{ request()->routeIs('messages.*') ? 'fw-bold' : '' }}"
+                       href="{{ route('messages.index') }}" title="Messages">
+                        <i class="bi bi-envelope fs-5"></i>
+                        @if($unreadMessages > 0)
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size:.6rem;">
+                                {{ $unreadMessages > 99 ? '99+' : $unreadMessages }}
+                            </span>
+                        @endif
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link position-relative {{ request()->routeIs('notifications.*') ? 'fw-bold' : '' }}"
+                       href="{{ route('notifications.index') }}" title="Notifications">
+                        <i class="bi bi-bell fs-5"></i>
+                        @if($unreadNotifications > 0)
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark" style="font-size:.6rem;">
+                                {{ $unreadNotifications > 99 ? '99+' : $unreadNotifications }}
+                            </span>
+                        @endif
                     </a>
                 </li>
                 <li class="nav-item">

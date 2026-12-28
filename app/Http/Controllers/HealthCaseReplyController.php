@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AppNotification;
 use App\Models\HealthCase;
 use App\Models\HealthCaseReply;
 use Illuminate\Http\RedirectResponse;
@@ -24,6 +25,13 @@ class HealthCaseReplyController extends Controller
             'user_id'        => Auth::id(),
             'body'           => $validated['body'],
         ]);
+
+        AppNotification::notify(
+            $healthCase->user_id,
+            'health_case_reply',
+            Auth::user()->name . " replied to your health case \"{$healthCase->title}\".",
+            route('health-cases.show', $healthCase)
+        );
 
         return redirect()->route('health-cases.show', $healthCase)
             ->with('success', 'Your advice has been posted.');

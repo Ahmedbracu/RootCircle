@@ -1,6 +1,7 @@
 <?php
 namespace App\Http\Controllers;
 
+use App\Models\AppNotification;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 
@@ -20,6 +21,13 @@ class FollowController extends Controller
         } else {
             $authUser->following()->attach($user->id);
             $message = 'Now following ' . $user->name;
+
+            AppNotification::notify(
+                $user->id,
+                'new_follower',
+                "{$authUser->name} started following you.",
+                route('users.profile', $authUser)
+            );
         }
 
         return back()->with('success', $message);

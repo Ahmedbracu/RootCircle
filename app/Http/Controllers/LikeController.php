@@ -1,6 +1,7 @@
 <?php
 namespace App\Http\Controllers;
 
+use App\Models\AppNotification;
 use App\Models\Post;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -18,6 +19,13 @@ class LikeController extends Controller
         } else {
             $post->likes()->create(['user_id' => $user->id]);
             $liked = true;
+
+            AppNotification::notify(
+                $post->user_id,
+                'post_liked',
+                "{$user->name} liked your post.",
+                route('feed.index', ['tab' => 'discover'])
+            );
         }
 
         return response()->json([

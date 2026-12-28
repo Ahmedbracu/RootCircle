@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AppNotification;
 use App\Models\NurseryProfile;
 use App\Models\Review;
 use Illuminate\Http\RedirectResponse;
@@ -38,6 +39,13 @@ class NurseryReviewController extends Controller
             'rating'      => $validated['rating'],
             'body'        => $validated['body'] ?? null,
         ]);
+
+        AppNotification::notify(
+            $nursery->user_id,
+            'nursery_review',
+            Auth::user()->name . " left a {$validated['rating']}-star review on {$nursery->nursery_name}.",
+            route('nurseries.show', $nursery)
+        );
 
         return redirect()->route('nurseries.show', $nursery)
             ->with('success', 'Thank you! Your review has been posted.');
