@@ -45,7 +45,7 @@
                                      class="rounded-3" style="max-height:200px; max-width:100%; object-fit:contain;" alt="{{ $plant->name }}">
                             @else
                                 <div class="d-flex align-items-center justify-content-center bg-rc-light rounded-3 mx-auto"
-                                     style="height:100px; width:100px; font-size:2.5rem;" id="photoPlaceholder">🌿</div>
+                                     style="height:100px; width:100px; font-size:2.5rem;" id="photoPlaceholder"><i class="bi bi-flower1 text-rc"></i></div>
                                 <img src="" id="photoPreview" class="d-none rounded-3"
                                      style="max-height:200px; max-width:100%; object-fit:contain;" alt="Preview">
                             @endif

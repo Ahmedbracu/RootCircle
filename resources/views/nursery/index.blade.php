@@ -63,7 +63,7 @@
 @if($nurseries->isEmpty())
     <div class="card">
         <div class="card-body text-center py-5">
-            <div style="font-size:3rem;">🏪</div>
+            <div style="font-size:3rem;"><i class="bi bi-shop text-rc"></i></div>
             <h5 class="fw-bold text-rc mt-2">No nurseries found</h5>
             <p class="text-muted mb-3">Try adjusting your search or register the first nursery on RootCircle.</p>
             @if(auth()->user()?->role !== 'admin' && !$myNursery)

@@ -22,7 +22,7 @@
                      class="card-img-top" style="height:260px; object-fit:cover;" alt="{{ $plant->name }}">
             @else
                 <div class="d-flex align-items-center justify-content-center bg-rc-light"
-                     style="height:200px; font-size:4rem; border-radius:12px 12px 0 0;">🌿</div>
+                     style="height:200px; font-size:4rem; border-radius:12px 12px 0 0;"><i class="bi bi-flower1 text-rc"></i></div>
             @endif
 
             <div class="card-body">
@@ -177,7 +177,7 @@
         @if($growthLogs->isEmpty())
             <div class="card">
                 <div class="card-body text-center py-4">
-                    <div style="font-size:2.5rem;">📅</div>
+                    <div style="font-size:2.5rem;"><i class="bi bi-calendar3 text-rc"></i></div>
                     <p class="text-muted mt-2 mb-0">No growth entries yet. Log the first one above!</p>
                 </div>
             </div>
@@ -188,7 +188,7 @@
                     {{-- Timeline dot --}}
                     <div class="position-absolute bg-white rounded-circle border border-2 d-flex align-items-center justify-content-center"
                          style="width:30px; height:30px; left:-42px; top:6px; border-color:#52b788 !important; font-size:.85rem;">
-                        {{ $log->photo_url ? '📸' : '📝' }}
+                        <i class="bi {{ $log->photo_url ? 'bi-camera' : 'bi-journal-text' }} text-rc"></i>
                     </div>
 
                     <div class="card">
@@ -310,7 +310,7 @@
             @if($plant->careSchedules->isEmpty())
                 <div class="card">
                     <div class="card-body text-center py-4">
-                        <div style="font-size:2.5rem;">💧</div>
+                        <div style="font-size:2.5rem;"><i class="bi bi-droplet text-rc"></i></div>
                         <p class="text-muted mt-2 mb-0">No care tasks scheduled yet. Add one above!</p>
                     </div>
                 </div>
@@ -403,9 +403,9 @@
                                 <select id="prop_method" name="method"
                                         class="form-select @error('method') is-invalid @enderror" required>
                                     <option value="">Select method...</option>
-                                    <option value="seed" {{ old('method') == 'seed' ? 'selected' : '' }}>🌰 Seed</option>
-                                    <option value="cutting" {{ old('method') == 'cutting' ? 'selected' : '' }}>✂️ Cutting</option>
-                                    <option value="division" {{ old('method') == 'division' ? 'selected' : '' }}>🪴 Division</option>
+                                    <option value="seed" {{ old('method') == 'seed' ? 'selected' : '' }}>Seed</option>
+                                    <option value="cutting" {{ old('method') == 'cutting' ? 'selected' : '' }}>Cutting</option>
+                                    <option value="division" {{ old('method') == 'division' ? 'selected' : '' }}>Division</option>
                                 </select>
                                 @error('method')<div class="invalid-feedback">{{ $message }}</div>@enderror
                             </div>
@@ -426,10 +426,10 @@
                                 </label>
                                 <select id="prop_status" name="status"
                                         class="form-select @error('status') is-invalid @enderror">
-                                    <option value="in_progress" {{ old('status', 'in_progress') == 'in_progress' ? 'selected' : '' }}>🔄 In Progress</option>
-                                    <option value="rooted" {{ old('status') == 'rooted' ? 'selected' : '' }}>🌱 Rooted</option>
-                                    <option value="transplanted" {{ old('status') == 'transplanted' ? 'selected' : '' }}>🪴 Transplanted</option>
-                                    <option value="failed" {{ old('status') == 'failed' ? 'selected' : '' }}>❌ Failed</option>
+                                    <option value="in_progress" {{ old('status', 'in_progress') == 'in_progress' ? 'selected' : '' }}>In Progress</option>
+                                    <option value="rooted" {{ old('status') == 'rooted' ? 'selected' : '' }}>Rooted</option>
+                                    <option value="transplanted" {{ old('status') == 'transplanted' ? 'selected' : '' }}>Transplanted</option>
+                                    <option value="failed" {{ old('status') == 'failed' ? 'selected' : '' }}>Failed</option>
                                 </select>
                                 @error('status')<div class="invalid-feedback">{{ $message }}</div>@enderror
                             </div>
@@ -468,7 +468,7 @@
             @if($plant->propagations->isEmpty())
                 <div class="card">
                     <div class="card-body text-center py-4">
-                        <div style="font-size:2.5rem;">🌱</div>
+                        <div style="font-size:2.5rem;"><i class="bi bi-flower2 text-rc"></i></div>
                         <p class="text-muted mt-2 mb-0">No propagation attempts yet. Start one above!</p>
                     </div>
                 </div>
@@ -484,10 +484,10 @@
                                 default        => ['icon' => 'question-circle', 'color' => 'secondary', 'label' => ucfirst($prop->status)],
                             };
                             $methodEmoji = match($prop->method) {
-                                'seed'     => '🌰',
-                                'cutting'  => '✂️',
-                                'division' => '🪴',
-                                default    => '🌱',
+                                'seed'     => 'bi-circle-fill',
+                                'cutting'  => 'bi-scissors',
+                                'division' => 'bi-flower3',
+                                default    => 'bi-flower2',
                             };
                             $daysSinceStart = \Carbon\Carbon::parse($prop->start_date)->diffInDays(now());
                         @endphp
@@ -497,7 +497,7 @@
                                     <div class="d-flex justify-content-between align-items-start mb-2">
                                         <div>
                                             <h6 class="fw-bold mb-1">
-                                                {{ $methodEmoji }} {{ ucfirst($prop->method) }} Propagation
+                                                <i class="bi {{ $methodEmoji }} text-rc me-1"></i>{{ ucfirst($prop->method) }} Propagation
                                             </h6>
                                             <span class="badge bg-{{ $statusConfig['color'] }}">
                                                 <i class="bi bi-{{ $statusConfig['icon'] }} me-1"></i>{{ $statusConfig['label'] }}
@@ -542,10 +542,10 @@
                                         <div class="row g-2 align-items-end">
                                             <div class="col">
                                                 <select name="status" class="form-select form-select-sm">
-                                                    <option value="in_progress" {{ $prop->status == 'in_progress' ? 'selected' : '' }}>🔄 In Progress</option>
-                                                    <option value="rooted" {{ $prop->status == 'rooted' ? 'selected' : '' }}>🌱 Rooted</option>
-                                                    <option value="transplanted" {{ $prop->status == 'transplanted' ? 'selected' : '' }}>🪴 Transplanted</option>
-                                                    <option value="failed" {{ $prop->status == 'failed' ? 'selected' : '' }}>❌ Failed</option>
+                                                    <option value="in_progress" {{ $prop->status == 'in_progress' ? 'selected' : '' }}>In Progress</option>
+                                                    <option value="rooted" {{ $prop->status == 'rooted' ? 'selected' : '' }}>Rooted</option>
+                                                    <option value="transplanted" {{ $prop->status == 'transplanted' ? 'selected' : '' }}>Transplanted</option>
+                                                    <option value="failed" {{ $prop->status == 'failed' ? 'selected' : '' }}>Failed</option>
                                                 </select>
                                             </div>
                                             <div class="col-auto">

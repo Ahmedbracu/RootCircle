@@ -24,9 +24,12 @@
         /* ── Navbar ── */
         .navbar-rc { background-color: var(--rc-green); }
         .navbar-rc .navbar-brand,
-        .navbar-rc .nav-link { color: #fff !important; }
+        .navbar-rc .nav-link { color: #fff !important; white-space: nowrap; }
+        .navbar-rc .nav-link { font-size: .95rem; padding-left: .65rem; padding-right: .65rem; }
         .navbar-rc .nav-link:hover { color: #d8f3dc !important; }
+        .navbar-rc .nav-link.active { font-weight: 600; color: #fff !important; border-bottom: 2px solid #d8f3dc; }
         .navbar-rc .navbar-toggler-icon { filter: invert(1); }
+        .navbar-logo { width: 34px; height: 34px; object-fit: contain; border-radius: 6px; background: #fff; padding: 2px; }
 
         /* ── Buttons ── */
         .btn-rc          { background-color: var(--rc-green);      color: #fff; border: none; }
@@ -53,8 +56,9 @@
 <!-- ══════════ Navbar ══════════ -->
 <nav class="navbar navbar-expand-lg navbar-rc shadow-sm">
     <div class="container">
-        <a class="navbar-brand fw-bold fs-4" href="{{ route('dashboard') }}">
-            🌿 RootCircle
+        <a class="navbar-brand fw-bold fs-4 d-flex align-items-center text-nowrap" href="{{ route('dashboard') }}">
+            <img src="{{ '/LOGO_RootCircle/RootCircle.png' }}" alt="RootCircle" class="navbar-logo me-2">
+            RootCircle
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
             <span class="navbar-toggler-icon"></span>
@@ -62,106 +66,66 @@
 
         <div class="collapse navbar-collapse" id="navbarNav">
             @auth
-            <ul class="navbar-nav me-auto">
+            <ul class="navbar-nav me-auto align-items-lg-center gap-lg-1">
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('dashboard') ? 'fw-bold' : '' }}"
-                       href="{{ route('dashboard') }}">
-                        <i class="bi bi-house-door"></i> Dashboard
-                    </a>
+                    <a class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}"
+                       href="{{ route('dashboard') }}">Dashboard</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('feed.*') ? 'fw-bold' : '' }}"
-                       href="{{ route('feed.index') }}">
-                        <i class="bi bi-rss"></i> My Feed
-                    </a>
+                    <a class="nav-link {{ request()->routeIs('feed.*') ? 'active' : '' }}"
+                       href="{{ route('feed.index') }}">My Feed</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('posts.*') ? 'fw-bold' : '' }}"
-                       href="{{ route('posts.index') }}">
-                        <i class="bi bi-images"></i> Plant Posts
-                    </a>
+                    <a class="nav-link {{ request()->routeIs('posts.*') ? 'active' : '' }}"
+                       href="{{ route('posts.index') }}">Plant Posts</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('collections.*') || request()->routeIs('plants.*') || request()->routeIs('growth-logs.*') || request()->routeIs('care-schedules.*') || request()->routeIs('propagations.*') ? 'fw-bold' : '' }}"
-                       href="{{ route('collections.index') }}">
-                        <i class="bi bi-collection"></i> My Garden
-                    </a>
+                    <a class="nav-link {{ request()->routeIs('collections.*') || request()->routeIs('plants.*') || request()->routeIs('growth-logs.*') || request()->routeIs('care-schedules.*') || request()->routeIs('propagations.*') ? 'active' : '' }}"
+                       href="{{ route('collections.index') }}">My Garden</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('health-cases.*') ? 'fw-bold' : '' }}"
-                       href="{{ route('health-cases.index') }}">
-                        <i class="bi bi-heart-pulse"></i> Health
-                    </a>
+                    <a class="nav-link {{ request()->routeIs('health-cases.*') ? 'active' : '' }}"
+                       href="{{ route('health-cases.index') }}">Health</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('nurseries.*') || request()->routeIs('nursery.*') ? 'fw-bold' : '' }}"
-                       href="{{ route('nurseries.index') }}">
-                        <i class="bi bi-shop"></i> Nurseries
-                    </a>
+                    <a class="nav-link {{ request()->routeIs('nurseries.*') || request()->routeIs('nursery.*') ? 'active' : '' }}"
+                       href="{{ route('nurseries.index') }}">Nurseries</a>
                 </li>
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle {{ request()->routeIs('listings.*') || request()->routeIs('exchanges.*') || request()->routeIs('adoptions.*') || request()->routeIs('plant-requests.*') ? 'fw-bold' : '' }}"
-                       href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        <i class="bi bi-shop"></i> Marketplace
-                    </a>
+                    <a class="nav-link dropdown-toggle {{ request()->routeIs('listings.*') || request()->routeIs('exchanges.*') || request()->routeIs('adoptions.*') || request()->routeIs('plant-requests.*') ? 'active' : '' }}"
+                       href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Marketplace</a>
                     <ul class="dropdown-menu">
-                        <li>
-                            <a class="dropdown-item" href="{{ route('listings.index') }}">
-                                <i class="bi bi-grid me-2 text-rc"></i>Browse Marketplace
-                            </a>
-                        </li>
-                        <li>
-                            <a class="dropdown-item" href="{{ route('listings.create') }}">
-                                <i class="bi bi-plus-circle me-2 text-rc"></i>Create Listing
-                            </a>
-                        </li>
-                        <li>
-                            <a class="dropdown-item" href="{{ route('listings.mine') }}">
-                                <i class="bi bi-tag me-2 text-rc"></i>My Listings
-                            </a>
-                        </li>
+                        <li><a class="dropdown-item" href="{{ route('listings.index') }}">Browse Marketplace</a></li>
+                        <li><a class="dropdown-item" href="{{ route('listings.create') }}">Create Listing</a></li>
+                        <li><a class="dropdown-item" href="{{ route('listings.mine') }}">My Listings</a></li>
                         <li><hr class="dropdown-divider"></li>
-                        <li>
-                            <a class="dropdown-item" href="{{ route('exchanges.index') }}">
-                                <i class="bi bi-arrow-left-right me-2 text-rc"></i>Exchanges
-                            </a>
-                        </li>
-                        <li>
-                            <a class="dropdown-item" href="{{ route('adoptions.index') }}">
-                                <i class="bi bi-heart me-2 text-rc"></i>Adoptions
-                            </a>
-                        </li>
-                        <li>
-                            <a class="dropdown-item" href="{{ route('plant-requests.index') }}">
-                                <i class="bi bi-bag-heart me-2 text-rc"></i>Plant Requests
-                            </a>
-                        </li>
+                        <li><a class="dropdown-item" href="{{ route('exchanges.index') }}">Exchanges</a></li>
+                        <li><a class="dropdown-item" href="{{ route('adoptions.index') }}">Adoptions</a></li>
+                        <li><a class="dropdown-item" href="{{ route('plant-requests.index') }}">Plant Requests</a></li>
                     </ul>
                 </li>
                 @if(auth()->user()?->role === 'admin')
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('admin.*') ? 'fw-bold' : '' }}"
-                       href="{{ route('admin.dashboard') }}">
-                        <i class="bi bi-shield-check"></i> Admin
-                    </a>
+                    <a class="nav-link {{ request()->routeIs('admin.*') ? 'active' : '' }}"
+                       href="{{ route('admin.dashboard') }}">Admin</a>
                 </li>
                 @endif
             </ul>
 
-            <ul class="navbar-nav ms-auto align-items-center gap-2">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-3">
                 @php
                     $unreadMessages = auth()->user()->unreadMessagesCount();
                     $unreadNotifications = auth()->user()->unreadNotificationsCount();
                 @endphp
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('search.*') ? 'fw-bold' : '' }}"
-                       href="{{ route('search.index') }}" title="Search">
+                    <a class="nav-link px-2 {{ request()->routeIs('search.*') ? 'fw-bold' : '' }}"
+                       href="{{ route('search.index') }}" title="Search" aria-label="Search">
                         <i class="bi bi-search fs-5"></i>
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link position-relative {{ request()->routeIs('messages.*') ? 'fw-bold' : '' }}"
-                       href="{{ route('messages.index') }}" title="Messages">
+                    <a class="nav-link px-2 position-relative {{ request()->routeIs('messages.*') ? 'fw-bold' : '' }}"
+                       href="{{ route('messages.index') }}" title="Messages" aria-label="Messages">
                         <i class="bi bi-envelope fs-5"></i>
                         @if($unreadMessages > 0)
                             <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size:.6rem;">
@@ -171,8 +135,8 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link position-relative {{ request()->routeIs('notifications.*') ? 'fw-bold' : '' }}"
-                       href="{{ route('notifications.index') }}" title="Notifications">
+                    <a class="nav-link px-2 position-relative {{ request()->routeIs('notifications.*') ? 'fw-bold' : '' }}"
+                       href="{{ route('notifications.index') }}" title="Notifications" aria-label="Notifications">
                         <i class="bi bi-bell fs-5"></i>
                         @if($unreadNotifications > 0)
                             <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark" style="font-size:.6rem;">
@@ -182,23 +146,17 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('profile.show') ? 'fw-bold' : '' }}" href="{{ route('profile.show') }}">
+                    <a class="nav-link p-0 d-flex align-items-center"
+                       href="{{ route('profile.show') }}"
+                       title="{{ auth()->user()->name }}"
+                       aria-label="Profile ({{ auth()->user()->name }})">
                         @if(auth()->user()->profile_picture)
                             <img src="{{ chr(47) . auth()->user()->profile_picture }}"
-                                 class="avatar-sm me-1" alt="avatar">
+                                 class="avatar-sm border border-2 border-light" alt="{{ auth()->user()->name }}">
                         @else
-                            <i class="bi bi-person-circle fs-5"></i>
+                            <i class="bi bi-person-circle fs-3"></i>
                         @endif
-                        {{ auth()->user()->name }}
                     </a>
-                </li>
-                <li class="nav-item">
-                    <form method="POST" action="{{ route('logout') }}" class="d-inline">
-                        @csrf
-                        <button type="submit" class="btn btn-sm btn-rc-outline text-white border-white">
-                            <i class="bi bi-box-arrow-right"></i> Logout
-                        </button>
-                    </form>
                 </li>
             </ul>
             @endauth

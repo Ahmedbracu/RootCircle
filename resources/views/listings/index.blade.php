@@ -5,7 +5,7 @@
 <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
     <div>
         <h3 class="fw-bold text-rc mb-0"><i class="bi bi-shop me-2"></i>Plant Marketplace</h3>
-        <p class="text-muted mb-0">Buy, exchange, or adopt plants and seeds from the community 🌱</p>
+        <p class="text-muted mb-0">Buy, exchange, or adopt plants and seeds from the community.</p>
     </div>
     <div class="d-flex flex-wrap gap-2">
         <a href="{{ route('listings.mine') }}" class="btn btn-rc-outline btn-sm">
@@ -67,7 +67,7 @@
 
 {{-- Quick type tabs --}}
 <ul class="nav nav-pills mb-4 gap-2">
-    @foreach(['all' => 'All', 'sale' => '🛍️ For Sale', 'exchange' => '🔄 Exchange', 'adoption' => '🏡 Adoption'] as $tabKey => $tabLabel)
+    @foreach(['all' => 'All', 'sale' => 'For Sale', 'exchange' => 'Exchange', 'adoption' => 'Adoption'] as $tabKey => $tabLabel)
         <li class="nav-item">
             <a class="nav-link {{ $type === $tabKey ? 'active bg-success' : 'bg-white text-dark border' }}"
                href="{{ route('listings.index', array_filter(['type' => $tabKey, 'status' => $status !== 'all' ? $status : null, 'q' => $query !== '' ? $query : null])) }}">
@@ -79,7 +79,7 @@
 
 @if($listings->isEmpty())
     <div class="card text-center py-5">
-        <div style="font-size:4rem;">🌱</div>
+        <div style="font-size:4rem;"><i class="bi bi-flower2 text-rc"></i></div>
         <h5 class="text-muted mt-3">No listings found</h5>
         <p class="text-muted mb-3">
             @if($query !== '' || $type !== 'all' || $status !== 'all')
@@ -118,7 +118,7 @@
                         @else
                             <div class="d-flex align-items-center justify-content-center bg-rc-light"
                                  style="height:220px; font-size:3.5rem;">
-                                {{ $listing->type === 'adoption' ? '🏡' : ($listing->type === 'exchange' ? '🔄' : '🪴') }}
+                                <i class="bi {{ $listing->type === 'adoption' ? 'bi-house-heart' : ($listing->type === 'exchange' ? 'bi-arrow-left-right' : 'bi-bag') }} text-rc"></i>
                             </div>
                         @endif
                     </a>

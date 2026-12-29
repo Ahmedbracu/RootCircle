@@ -40,7 +40,7 @@
                         <div id="dropZone" class="border border-2 border-dashed rounded-3 p-4 text-center"
                              style="cursor:pointer; border-color:#52b788 !important;">
                             <div id="dropPlaceholder">
-                                <div style="font-size:2rem;">🌿</div>
+                                <div style="font-size:2rem;"><i class="bi bi-flower1 text-rc"></i></div>
                                 <p class="text-muted mb-0 small">Click or drag a photo here (optional)</p>
                                 <p class="text-muted small mb-0">JPG, PNG, WEBP · Max 5MB</p>
                             </div>

@@ -28,7 +28,7 @@
                     @if($healthCase->user->profile_picture)
                         <img src="{{ '/' . $healthCase->user->profile_picture }}" class="avatar-sm" alt="avatar">
                     @else
-                        <div class="avatar-sm bg-rc-light d-flex align-items-center justify-content-center">🌿</div>
+                        <div class="avatar-sm bg-rc-light d-flex align-items-center justify-content-center"><i class="bi bi-flower1 text-rc"></i></div>
                     @endif
                     <div class="small">
                         <a href="{{ route('users.profile', $healthCase->user) }}" class="fw-semibold text-rc text-decoration-none">
@@ -51,7 +51,7 @@
                                      style="width:42px; height:42px; object-fit:cover;" alt="{{ $healthCase->plant->name }}">
                             @else
                                 <div class="rounded-circle bg-white d-flex align-items-center justify-content-center flex-shrink-0"
-                                     style="width:42px; height:42px;">🪴</div>
+                                     style="width:42px; height:42px;"><i class="bi bi-flower3 text-rc"></i></div>
                             @endif
                             <div class="overflow-hidden">
                                 <div class="fw-bold text-rc text-truncate">{{ $healthCase->plant->name }}</div>
@@ -155,7 +155,7 @@
         @if($healthCase->updates->isEmpty())
             <div class="card mb-5">
                 <div class="card-body text-center py-4">
-                    <div style="font-size:2rem;">📸</div>
+                    <div style="font-size:2rem;"><i class="bi bi-camera text-rc"></i></div>
                     <p class="text-muted small mt-2 mb-0">No progress updates posted yet.</p>
                 </div>
             </div>
@@ -165,7 +165,7 @@
                     <div class="mb-3 position-relative">
                         <div class="position-absolute bg-white rounded-circle border border-2 d-flex align-items-center justify-content-center"
                              style="width:28px; height:28px; left:-41px; top:8px; border-color:#52b788 !important; font-size:.8rem;">
-                            {{ $update->photo_url ? '📸' : '📝' }}
+                            <i class="bi {{ $update->photo_url ? 'bi-camera' : 'bi-journal-text' }} text-rc"></i>
                         </div>
                         <div class="card">
                             @if($update->photo_url)
@@ -225,7 +225,7 @@
         @if($healthCase->replies->isEmpty())
             <div class="card">
                 <div class="card-body text-center py-4">
-                    <div style="font-size:2rem;">💬</div>
+                    <div style="font-size:2rem;"><i class="bi bi-chat-dots text-rc"></i></div>
                     <p class="text-muted small mt-2 mb-0">No replies yet. Help out by sharing your plant care advice above!</p>
                 </div>
             </div>
@@ -242,7 +242,7 @@
                                     @if($reply->user->profile_picture)
                                         <img src="{{ '/' . $reply->user->profile_picture }}" class="avatar-sm" alt="avatar">
                                     @else
-                                        <div class="avatar-sm bg-rc-light d-flex align-items-center justify-content-center">🌱</div>
+                                        <div class="avatar-sm bg-rc-light d-flex align-items-center justify-content-center"><i class="bi bi-flower2 text-rc"></i></div>
                                     @endif
                                     <div>
                                         <a href="{{ route('users.profile', $reply->user) }}" class="fw-bold text-rc text-decoration-none">

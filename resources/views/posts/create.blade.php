@@ -36,7 +36,7 @@
                              class="border border-2 border-dashed rounded-3 p-5 text-center"
                              style="cursor:pointer; border-color:#52b788 !important;">
                             <div id="dropPlaceholder">
-                                <div style="font-size:2.5rem;">🌿</div>
+                                <div style="font-size:2.5rem;"><i class="bi bi-flower1 text-rc"></i></div>
                                 <p class="text-muted mb-1">Click or drag a photo here</p>
                                 <p class="text-muted small">JPG, PNG or WEBP · Max 5MB</p>
                             </div>

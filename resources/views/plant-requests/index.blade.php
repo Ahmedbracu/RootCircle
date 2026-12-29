@@ -88,7 +88,7 @@
 
 @if($plantRequests->isEmpty())
     <div class="card p-5 text-center">
-        <div style="font-size:3.5rem;">🌱</div>
+        <div style="font-size:3.5rem;"><i class="bi bi-flower2 text-rc"></i></div>
         <h5 class="text-muted mt-3">No plant requests found</h5>
         <p class="text-muted mb-3">
             @if($search !== '')
@@ -139,7 +139,7 @@
                             @if($req->requester->profile_picture)
                                 <img src="{{ '/' . $req->requester->profile_picture }}" class="avatar-sm" style="width:32px;height:32px;" alt="avatar">
                             @else
-                                <div class="avatar-sm bg-rc-light d-flex align-items-center justify-content-center" style="width:32px;height:32px;font-size:.9rem;">🌿</div>
+                                <div class="avatar-sm bg-rc-light d-flex align-items-center justify-content-center" style="width:32px;height:32px;font-size:.9rem;"><i class="bi bi-flower1 text-rc"></i></div>
                             @endif
                             <div class="small flex-grow-1 overflow-hidden">
                                 <div class="fw-semibold text-truncate">{{ $req->requester->name }}</div>

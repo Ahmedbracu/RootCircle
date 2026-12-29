@@ -56,7 +56,7 @@
                         @if($cPartner->profile_picture)
                             <img src="{{ '/' . $cPartner->profile_picture }}" class="avatar-sm" style="width:36px;height:36px;" alt="avatar">
                         @else
-                            <div class="avatar-sm bg-rc-light d-flex align-items-center justify-content-center" style="width:36px;height:36px;">🌿</div>
+                            <div class="avatar-sm bg-rc-light d-flex align-items-center justify-content-center" style="width:36px;height:36px;"><i class="bi bi-flower1 text-rc"></i></div>
                         @endif
                         <div class="flex-grow-1 overflow-hidden">
                             <div class="d-flex justify-content-between align-items-center">
@@ -86,7 +86,7 @@
                     @if($partner->profile_picture)
                         <img src="{{ '/' . $partner->profile_picture }}" class="avatar-sm" style="border:2px solid #fff;" alt="avatar">
                     @else
-                        <div class="avatar-sm bg-white d-flex align-items-center justify-content-center">🌿</div>
+                        <div class="avatar-sm bg-white d-flex align-items-center justify-content-center"><i class="bi bi-flower1 text-rc"></i></div>
                     @endif
                     <div>
                         <div class="fw-bold">{{ $partner->name }}</div>
@@ -104,7 +104,7 @@
             <div class="chat-thread" id="chatThread">
                 @if($thread->isEmpty())
                     <div class="h-100 d-flex flex-column justify-content-center align-items-center text-muted text-center">
-                        <div style="font-size:3rem;">👋</div>
+                        <div style="font-size:3rem;"><i class="bi bi-chat-left-text text-rc"></i></div>
                         <p class="mt-2 mb-0">Say hello to <strong>{{ $partner->name }}</strong>!</p>
                     </div>
                 @else
@@ -126,7 +126,7 @@
                             <div class="text-muted mt-1" style="font-size:.7rem;">
                                 {{ $msg->created_at->format('M j, g:i A') }}
                                 @if($isMine)
-                                    · {{ $msg->isRead() ? '✓✓ Read' : '✓ Sent' }}
+                                    · {{ $msg->isRead() ? 'Read' : 'Sent' }}
                                 @endif
                             </div>
                         </div>

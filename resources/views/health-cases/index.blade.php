@@ -63,7 +63,7 @@
 @if($cases->isEmpty())
     <div class="card">
         <div class="card-body text-center py-5">
-            <div style="font-size:3rem;">🩺</div>
+            <div style="font-size:3rem;"><i class="bi bi-heart-pulse text-rc"></i></div>
             <h5 class="fw-bold text-rc mt-2">No health cases found</h5>
             <p class="text-muted mb-3">
                 {{ $status === 'mine' ? "You haven't reported any plant health issues yet." : 'No cases match your current filter.' }}
@@ -86,7 +86,7 @@
                              style="height:180px; object-fit:cover; border-radius:12px 12px 0 0;" alt="{{ $case->title }}">
                     @else
                         <div class="d-flex align-items-center justify-content-center bg-rc-light"
-                             style="height:140px; font-size:3rem; border-radius:12px 12px 0 0;">🩺</div>
+                             style="height:140px; font-size:3rem; border-radius:12px 12px 0 0;"><i class="bi bi-heart-pulse text-rc"></i></div>
                     @endif
 
                     <div class="card-body d-flex flex-column">

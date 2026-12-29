@@ -155,7 +155,7 @@
 
         @if($plantRequest->responses->isEmpty())
             <div class="card p-4 text-center text-muted">
-                <div style="font-size:2.5rem;">💬</div>
+                <div style="font-size:2.5rem;"><i class="bi bi-chat-dots text-rc"></i></div>
                 <p class="mb-0 mt-2">No responses yet.</p>
             </div>
         @else
@@ -175,7 +175,7 @@
                                     @if($response->responder->profile_picture)
                                         <img src="{{ '/' . $response->responder->profile_picture }}" class="avatar-sm" alt="avatar">
                                     @else
-                                        <div class="avatar-sm bg-rc-light d-flex align-items-center justify-content-center">🌿</div>
+                                        <div class="avatar-sm bg-rc-light d-flex align-items-center justify-content-center"><i class="bi bi-flower1 text-rc"></i></div>
                                     @endif
                                     <div>
                                         <div class="fw-semibold">{{ $response->responder->name }}</div>
@@ -193,7 +193,7 @@
                                         <img src="{{ '/' . $response->listing->images->first()->image_url }}"
                                              class="rounded" style="width:56px;height:56px;object-fit:cover;" alt="listing">
                                     @else
-                                        <div class="bg-white rounded d-flex align-items-center justify-content-center" style="width:56px;height:56px;">🪴</div>
+                                        <div class="bg-white rounded d-flex align-items-center justify-content-center" style="width:56px;height:56px;"><i class="bi bi-flower3 text-rc"></i></div>
                                     @endif
                                     <div class="flex-grow-1">
                                         <div class="small text-muted">Attached Listing</div>

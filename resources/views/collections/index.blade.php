@@ -15,7 +15,7 @@
 
 @if($collections->isEmpty())
     <div class="text-center py-5">
-        <div style="font-size:4rem;">🪴</div>
+        <div style="font-size:4rem;"><i class="bi bi-flower3 text-rc"></i></div>
         <h5 class="text-muted mt-3">No collections yet</h5>
         <p class="text-muted">Create your first plant collection to get started.</p>
         <a href="{{ route('collections.create') }}" class="btn btn-rc">Create Collection</a>

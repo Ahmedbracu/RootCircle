@@ -20,6 +20,12 @@
                 <span class="badge bg-danger ms-1">{{ $stats['pending_reports'] }}</span>
             @endif
         </a>
+        <a href="{{ route('admin.help') }}" class="btn btn-rc-outline btn-sm">
+            <i class="bi bi-life-preserver me-1"></i>Help Requests
+            @if(($stats['open_help'] ?? 0) > 0)
+                <span class="badge bg-warning text-dark ms-1">{{ $stats['open_help'] }}</span>
+            @endif
+        </a>
         <a href="{{ route('admin.nurseries') }}" class="btn btn-rc-outline btn-sm">
             <i class="bi bi-shop me-1"></i>Nurseries
             @if($stats['pending_nurseries'] > 0)
@@ -90,7 +96,7 @@
                                 <td class="text-muted small">{{ $report->created_at->diffForHumans() }}</td>
                             </tr>
                             @empty
-                            <tr><td colspan="4" class="text-center text-muted py-3">No pending reports 🎉</td></tr>
+                            <tr><td colspan="4" class="text-center text-muted py-3">No pending reports.</td></tr>
                             @endforelse
                         </tbody>
                     </table>

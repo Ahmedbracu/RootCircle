@@ -30,7 +30,7 @@
 
 @if($listings->isEmpty())
     <div class="card text-center py-5">
-        <div style="font-size:3.5rem;">🪴</div>
+        <div style="font-size:3.5rem;"><i class="bi bi-flower3 text-rc"></i></div>
         <h5 class="text-muted mt-3">You haven't created any listings yet</h5>
         <p class="text-muted">List a plant or seeds to sell, trade, or rehome.</p>
         <div>
@@ -76,7 +76,7 @@
                                              alt="{{ $listing->title }}">
                                     @else
                                         <div class="rounded bg-rc-light d-flex align-items-center justify-content-center"
-                                             style="width:52px; height:52px; font-size:1.3rem;">🌱</div>
+                                             style="width:52px; height:52px; font-size:1.3rem;"><i class="bi bi-flower2 text-rc"></i></div>
                                     @endif
                                     <div>
                                         <a href="{{ route('listings.show', $listing) }}" class="fw-semibold text-decoration-none text-dark">

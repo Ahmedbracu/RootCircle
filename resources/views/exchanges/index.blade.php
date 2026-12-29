@@ -5,7 +5,7 @@
 <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
     <div>
         <h3 class="fw-bold text-rc mb-0"><i class="bi bi-arrow-left-right me-2"></i>Plant & Seed Exchange</h3>
-        <p class="text-muted mb-0">Review incoming trade offers and track requests you've sent 🔄</p>
+        <p class="text-muted mb-0">Review incoming trade offers and track requests you've sent.</p>
     </div>
     <div class="d-flex gap-2">
         <a href="{{ route('listings.index', ['type' => 'exchange']) }}" class="btn btn-rc-outline btn-sm">
@@ -48,7 +48,7 @@
                                          alt="{{ $req->listing->title }}">
                                 @else
                                     <div class="rounded bg-rc-light d-flex align-items-center justify-content-center flex-shrink-0"
-                                         style="width:64px; height:64px; font-size:1.5rem;">🔄</div>
+                                         style="width:64px; height:64px; font-size:1.5rem;"><i class="bi bi-arrow-left-right text-rc"></i></div>
                                 @endif
                                 <div>
                                     <div class="d-flex align-items-center flex-wrap gap-2">
@@ -128,7 +128,7 @@
                                          alt="{{ $req->listing->title }}">
                                 @else
                                     <div class="rounded bg-rc-light d-flex align-items-center justify-content-center flex-shrink-0"
-                                         style="width:64px; height:64px; font-size:1.5rem;">🌱</div>
+                                         style="width:64px; height:64px; font-size:1.5rem;"><i class="bi bi-flower2 text-rc"></i></div>
                                 @endif
                                 <div>
                                     <div class="d-flex align-items-center flex-wrap gap-2">

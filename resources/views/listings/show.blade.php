@@ -80,7 +80,7 @@
             @else
                 <div class="d-flex align-items-center justify-content-center bg-rc-light"
                      style="height:360px; font-size:5rem;">
-                    {{ $listing->type === 'adoption' ? '🏡' : ($listing->type === 'exchange' ? '🔄' : '🪴') }}
+                    <i class="bi {{ $listing->type === 'adoption' ? 'bi-house-heart' : ($listing->type === 'exchange' ? 'bi-arrow-left-right' : 'bi-bag') }} text-rc"></i>
                 </div>
             @endif
         </div>
@@ -120,7 +120,7 @@
                         <img src="{{ chr(47) . $listing->user->profile_picture }}"
                              class="avatar-sm" alt="{{ $listing->user->name }}">
                     @else
-                        <div class="avatar-sm bg-rc-light d-flex align-items-center justify-content-center">🌿</div>
+                        <div class="avatar-sm bg-rc-light d-flex align-items-center justify-content-center"><i class="bi bi-flower1 text-rc"></i></div>
                     @endif
                 </a>
                 <div class="flex-grow-1">

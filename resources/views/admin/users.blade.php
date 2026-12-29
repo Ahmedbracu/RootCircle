@@ -56,7 +56,7 @@
                                 @if($user->profile_picture)
                                     <img src="{{ chr(47) . $user->profile_picture }}" class="avatar-sm" alt="">
                                 @else
-                                    <div class="avatar-sm bg-rc-light d-flex align-items-center justify-content-center">🌿</div>
+                                    <div class="avatar-sm bg-rc-light d-flex align-items-center justify-content-center"><i class="bi bi-flower1 text-rc"></i></div>
                                 @endif
                                 <span class="fw-semibold">{{ $user->name }}</span>
                             </div>

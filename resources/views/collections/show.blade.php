@@ -44,7 +44,7 @@
 {{-- Plants grid --}}
 @if($plants->isEmpty())
     <div class="text-center py-5">
-        <div style="font-size:4rem;">🌱</div>
+        <div style="font-size:4rem;"><i class="bi bi-flower2 text-rc"></i></div>
         <h5 class="text-muted mt-3">No plants yet</h5>
         <p class="text-muted">Add your first plant to this collection.</p>
         <a href="{{ route('plants.create', $collection) }}" class="btn btn-rc">Add Plant</a>
@@ -60,7 +60,7 @@
                          class="card-img-top" style="height:200px; object-fit:cover;" alt="{{ $plant->name }}">
                 @else
                     <div class="d-flex align-items-center justify-content-center bg-rc-light"
-                         style="height:200px; font-size:3.5rem; border-radius:12px 12px 0 0;">🌿</div>
+                         style="height:200px; font-size:3.5rem; border-radius:12px 12px 0 0;"><i class="bi bi-flower1 text-rc"></i></div>
                 @endif
 
                 <div class="card-body d-flex flex-column">

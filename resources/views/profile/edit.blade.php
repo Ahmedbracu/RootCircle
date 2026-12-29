@@ -33,7 +33,7 @@
                                  class="avatar-lg mb-2" alt="Current photo" id="photoPreview">
                         @else
                             <div class="avatar-lg bg-rc-light d-flex align-items-center justify-content-center mx-auto mb-2"
-                                 style="font-size:2.5rem;" id="photoPlaceholder">🌿</div>
+                                 style="font-size:2.5rem;" id="photoPlaceholder"><i class="bi bi-flower1 text-rc"></i></div>
                             <img src="" class="avatar-lg mb-2 d-none" alt="Preview" id="photoPreview">
                         @endif
                         <div class="small text-muted">Profile Photo</div>

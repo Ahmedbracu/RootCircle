@@ -14,7 +14,7 @@
                              class="avatar-lg" alt="avatar">
                     @else
                         <div class="avatar-lg bg-white d-flex align-items-center justify-content-center"
-                             style="font-size:2.5rem; border:4px solid #fff;">🌿</div>
+                             style="font-size:2.5rem; border:4px solid #fff;"><i class="bi bi-flower1 text-rc"></i></div>
                     @endif
                     <div>
                         <h3 class="text-white mb-0 fw-bold">{{ $user->name }}</h3>
@@ -23,7 +23,7 @@
                         @endif
                     </div>
 
-                    <div class="ms-auto d-flex gap-2">
+                    <div class="ms-auto d-flex gap-2 flex-wrap justify-content-end">
                         @if($user->id === auth()->id())
                             <a href="{{ route('profile.edit') }}" class="btn btn-light btn-sm">
                                 <i class="bi bi-pencil"></i> Edit Profile
@@ -32,7 +32,7 @@
                                 <a href="{{ $user->nurseryProfile ? route('nursery.manage') : route('nursery.apply') }}" class="btn btn-outline-light btn-sm">
                                     <i class="bi bi-shop me-1"></i>
                                     @if($user->nurseryProfile?->verified)
-                                        Verified Nursery ✓
+                                        Verified Nursery
                                     @elseif($user->nurseryProfile)
                                         Nursery Pending
                                     @else
@@ -40,6 +40,12 @@
                                     @endif
                                 </a>
                             @endif
+                            <form method="POST" action="{{ route('logout') }}" class="d-inline">
+                                @csrf
+                                <button type="submit" class="btn btn-outline-light btn-sm">
+                                    <i class="bi bi-box-arrow-right me-1"></i>Logout
+                                </button>
+                            </form>
                         @else
                             @if($user->nurseryProfile)
                                 <a href="{{ route('nurseries.show', $user->nurseryProfile) }}" class="btn btn-outline-light btn-sm">
@@ -50,7 +56,7 @@
                             <form method="POST" action="{{ route('users.follow', $user) }}">
                                 @csrf
                                 <button type="submit" class="btn btn-sm {{ $isFollowing ? 'btn-light' : 'btn-warning fw-bold' }}">
-                                    {{ $isFollowing ? '✓ Following' : '+ Follow' }}
+                                    {{ $isFollowing ? 'Following' : '+ Follow' }}
                                 </button>
                             </form>
                             <a href="{{ route('messages.show', $user) }}" class="btn btn-sm btn-outline-light" title="Send Message">
@@ -114,7 +120,7 @@
                     <div class="d-flex flex-wrap gap-2">
                         @foreach($interests as $interest)
                             <span class="badge bg-rc-light text-rc px-3 py-2 rounded-pill">
-                                🌿 {{ trim($interest) }}
+                                {{ trim($interest) }}
                             </span>
                         @endforeach
                     </div>

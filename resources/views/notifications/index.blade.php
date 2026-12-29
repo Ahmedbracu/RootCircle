@@ -97,7 +97,7 @@
 
 @if($notifications->isEmpty())
     <div class="card p-5 text-center text-muted">
-        <div style="font-size:3.5rem;">🔔</div>
+        <div style="font-size:3.5rem;"><i class="bi bi-bell text-rc"></i></div>
         <h5 class="mt-3">{{ $tab === 'unread' ? "You're all caught up!" : 'No notifications yet' }}</h5>
         <p class="mb-0">
             {{ $tab === 'unread' ? 'There are no unread notifications right now.' : 'Activity from your posts, requests, messages, and nurseries will appear here.' }}

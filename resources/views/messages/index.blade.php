@@ -39,7 +39,7 @@
 
             @if($conversations->isEmpty())
                 <div class="card-body p-5 text-center text-muted">
-                    <div style="font-size:3rem;">💬</div>
+                    <div style="font-size:3rem;"><i class="bi bi-chat-dots text-rc"></i></div>
                     <h6 class="mt-3">No conversations yet</h6>
                     <p class="small mb-0">Pick a community member on the right or visit someone's profile to start chatting.</p>
                 </div>
@@ -56,7 +56,7 @@
                             @if($partner->profile_picture)
                                 <img src="{{ '/' . $partner->profile_picture }}" class="avatar-sm flex-shrink-0" alt="avatar">
                             @else
-                                <div class="avatar-sm bg-rc-light flex-shrink-0 d-flex align-items-center justify-content-center">🌿</div>
+                                <div class="avatar-sm bg-rc-light flex-shrink-0 d-flex align-items-center justify-content-center"><i class="bi bi-flower1 text-rc"></i></div>
                             @endif
 
                             <div class="flex-grow-1 overflow-hidden">
@@ -109,7 +109,7 @@
                                 @if($member->profile_picture)
                                     <img src="{{ '/' . $member->profile_picture }}" class="avatar-sm" style="width:34px;height:34px;" alt="avatar">
                                 @else
-                                    <div class="avatar-sm bg-rc-light d-flex align-items-center justify-content-center" style="width:34px;height:34px;font-size:.9rem;">🌿</div>
+                                    <div class="avatar-sm bg-rc-light d-flex align-items-center justify-content-center" style="width:34px;height:34px;font-size:.9rem;"><i class="bi bi-flower1 text-rc"></i></div>
                                 @endif
                                 <div class="flex-grow-1 overflow-hidden">
                                     <div class="fw-semibold small text-truncate">{{ $member->name }}</div>

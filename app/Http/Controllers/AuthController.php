@@ -44,7 +44,7 @@ class AuthController
 		$validated = $request->validate([
 			'name' => ['required', 'string', 'max:255'],
 			'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
-			'password' => ['required', 'confirmed', 'string', 'min:8'],
+			'password' => ['required', 'confirmed', 'string', 'min:8', 'max:10'],
 		]);
 
 		$user = User::create([

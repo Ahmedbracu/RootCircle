@@ -61,7 +61,7 @@
                         <td class="small">{{ Str::limit($nursery->description, 80) ?: '—' }}</td>
                         <td>
                             @if($nursery->verified)
-                                <span class="badge bg-success">Verified ✓</span>
+                                <span class="badge bg-success">Verified </span>
                                 <div class="text-muted" style="font-size:.75rem;">
                                     {{ $nursery->verified_at?->format('d M Y') }}
                                 </div>

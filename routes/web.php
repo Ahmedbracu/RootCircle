@@ -16,6 +16,7 @@ use App\Http\Controllers\PropagationController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\FeedController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\HelpRequestController;
 use App\Http\Controllers\NurseryProfileController;
 use App\Http\Controllers\NurseryReviewController;
 use App\Http\Controllers\HealthCaseController;
@@ -195,8 +196,10 @@ Route::middleware('auth')->group(function () {
     Route::post('/health-cases/{healthCase}/replies',              [HealthCaseReplyController::class, 'store'])->name('health-cases.replies.store');
     Route::delete('/health-cases/{healthCase}/replies/{reply}',    [HealthCaseReplyController::class, 'destroy'])->name('health-cases.replies.destroy');
 
-    // ── Reports ───────────────────────────────────────────
+    // ── Reports & Ask Help ────────────────────────────────
     Route::post('/reports',      [ReportController::class, 'store'])->name('reports.store');
+    Route::get('/help',          [HelpRequestController::class, 'index'])->name('help.index');
+    Route::post('/help',         [HelpRequestController::class, 'store'])->name('help.store');
 
     // ── Feature 20: Admin Dashboard ──────────────────────
     Route::prefix('admin')->name('admin.')->middleware(AdminMiddleware::class)->group(function () {
@@ -206,8 +209,12 @@ Route::middleware('auth')->group(function () {
         Route::delete('/users/{user}',               [AdminController::class, 'deleteUser'])->name('users.delete');
         Route::get('/posts',                         [AdminController::class, 'posts'])->name('posts');
         Route::delete('/posts/{post}',               [AdminController::class, 'deletePost'])->name('posts.delete');
+        Route::post('/posts/{id}/restore',           [AdminController::class, 'restorePost'])->name('posts.restore');
+        Route::delete('/posts/{id}/force-delete',    [AdminController::class, 'forceDeletePost'])->name('posts.force-delete');
         Route::get('/reports',                       [AdminController::class, 'reports'])->name('reports');
         Route::post('/reports/{report}/resolve',     [AdminController::class, 'resolveReport'])->name('reports.resolve');
+        Route::get('/help',                          [AdminController::class, 'helpRequests'])->name('help');
+        Route::post('/help/{helpRequest}/resolve',   [AdminController::class, 'resolveHelpRequest'])->name('help.resolve');
         Route::get('/nurseries',                     [AdminController::class, 'nurseries'])->name('nurseries');
         Route::post('/nurseries/{nursery}/verify',   [AdminController::class, 'verifyNursery'])->name('nurseries.verify');
         Route::post('/nurseries/{nursery}/reject',   [AdminController::class, 'rejectNursery'])->name('nurseries.reject');

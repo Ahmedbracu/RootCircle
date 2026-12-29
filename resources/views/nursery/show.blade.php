@@ -26,7 +26,7 @@
         <div class="card mb-4">
             <div class="card-header-rc p-4">
                 <div class="d-flex align-items-center gap-2 mb-2">
-                    <span class="fs-2">🏪</span>
+                    <span class="fs-2"><i class="bi bi-shop text-rc"></i></span>
                     <div>
                         <h4 class="text-white fw-bold mb-0">{{ $nursery->nursery_name }}</h4>
                         @if($nursery->verified)
@@ -90,7 +90,7 @@
                 @foreach($ratingCounts as $star => $count)
                     @php $pct = $reviewCount > 0 ? round(($count / $reviewCount) * 100) : 0; @endphp
                     <div class="d-flex align-items-center gap-2 mb-1 small">
-                        <span style="width:32px;" class="text-muted fw-semibold">{{ $star }} ★</span>
+                        <span style="width:32px;" class="text-muted fw-semibold">{{ $star }} <i class="bi bi-star-fill text-warning"></i></span>
                         <div class="progress flex-grow-1" style="height:8px;">
                             <div class="progress-bar bg-warning" style="width: {{ $pct }}%;"></div>
                         </div>
@@ -194,7 +194,7 @@
                                     @if($review->reviewer->profile_picture)
                                         <img src="{{ '/' . $review->reviewer->profile_picture }}" class="avatar-sm" alt="avatar">
                                     @else
-                                        <div class="avatar-sm bg-rc-light d-flex align-items-center justify-content-center">🌱</div>
+                                        <div class="avatar-sm bg-rc-light d-flex align-items-center justify-content-center"><i class="bi bi-flower2 text-rc"></i></div>
                                     @endif
                                     <div>
                                         <a href="{{ route('users.profile', $review->reviewer) }}" class="fw-bold text-rc text-decoration-none">

@@ -14,7 +14,7 @@
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
         <h3 class="fw-bold text-rc mb-0"><i class="bi bi-images me-2"></i>Plant Posts</h3>
-        <p class="text-muted mb-0">See what the community is growing 🌱</p>
+        <p class="text-muted mb-0">See what the community is growing.</p>
     </div>
     <a href="{{ route('posts.create') }}" class="btn btn-rc">
         <i class="bi bi-plus-circle me-1"></i>Share a Plant
@@ -23,7 +23,7 @@
 
 @if($posts->isEmpty())
     <div class="text-center py-5">
-        <div style="font-size:4rem;">🌿</div>
+        <div style="font-size:4rem;"><i class="bi bi-flower1 text-rc"></i></div>
         <h5 class="text-muted mt-3">No posts yet!</h5>
         <p class="text-muted">Be the first to share your plant with the community.</p>
         <a href="{{ route('posts.create') }}" class="btn btn-rc">Create First Post</a>
@@ -46,7 +46,7 @@
                                      class="avatar-sm" alt="avatar">
                             @else
                                 <div class="avatar-sm bg-rc-light d-flex align-items-center justify-content-center"
-                                     style="font-size:1.1rem;">🌿</div>
+                                     style="font-size:1.1rem;"><i class="bi bi-flower1 text-rc"></i></div>
                             @endif
                             <div>
                                 <div class="fw-semibold small">{{ $post->user->name }}</div>
@@ -62,7 +62,7 @@
                             <form method="POST" action="{{ route('users.follow', $post->user) }}" class="ms-auto">
                                 @csrf
                                 <button type="submit" class="btn btn-sm {{ $isFollowing ? 'btn-rc' : 'btn-rc-outline' }}" style="font-size:.75rem; padding:2px 10px;">
-                                    {{ $isFollowing ? '✓ Following' : '+ Follow' }}
+                                    {{ $isFollowing ? 'Following' : '+ Follow' }}
                                 </button>
                             </form>
                         @endif

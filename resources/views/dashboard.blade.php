@@ -1,257 +1,338 @@
 @extends('layouts.app')
 @section('title', 'Dashboard')
 
+@push('styles')
+<style>
+    .sidebar-sticky { position: sticky; top: 1rem; }
+    .sidebar-link {
+        display: flex;
+        align-items: center;
+        gap: .65rem;
+        padding: .55rem .75rem;
+        border-radius: 8px;
+        color: #212529;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: .92rem;
+        transition: background-color .15s ease;
+    }
+    .sidebar-link:hover { background-color: #d8f3dc; color: var(--rc-green); }
+    .sidebar-link i { width: 20px; text-align: center; font-size: 1.05rem; color: var(--rc-green); }
+    .composer-pill {
+        background-color: #f1f5f3;
+        border-radius: 999px;
+        padding: .6rem 1rem;
+        color: #6c757d;
+        text-decoration: none;
+        display: block;
+        flex-grow: 1;
+        transition: background-color .15s ease;
+    }
+    .composer-pill:hover { background-color: #e4ece7; color: #495057; }
+    .feed-like-btn.liked { color: #e74c3c !important; border-color: #e74c3c !important; }
+    .feed-img { width: 100%; max-height: 440px; object-fit: cover; border-radius: 8px; }
+</style>
+@endpush
+
 @section('content')
+@php
+    $me = auth()->user();
+    $dashUnreadMessages = $me->unreadMessagesCount();
+    $dashUnreadNotifications = $me->unreadNotificationsCount();
+@endphp
+
 <div class="row g-4">
 
-    {{-- ── Welcome card ──────────────────────────────────── --}}
-    <div class="col-12">
-        <div class="card p-4">
-            <div class="d-flex align-items-center gap-3 flex-wrap">
-                @if(auth()->user()->profile_picture)
-                    <img src="{{ '/' . auth()->user()->profile_picture }}"
-                         class="avatar-lg" alt="avatar">
-                @else
-                    <div class="avatar-lg bg-rc-light d-flex align-items-center justify-content-center"
-                         style="font-size:2.5rem;">🌿</div>
-                @endif
-                <div class="flex-grow-1">
-                    <h3 class="mb-0 fw-bold">Welcome back, {{ auth()->user()->name }}!</h3>
-                    <p class="text-muted mb-0">
-                        {{ auth()->user()->location ? '📍 ' . auth()->user()->location : 'No location set yet.' }}
-                    </p>
-                </div>
-            </div>
-        </div>
-    </div>
+    {{-- ══════════ LEFT SIDEBAR: Profile + Shortcuts ══════════ --}}
+    <div class="col-lg-3">
+        <div class="sidebar-sticky d-flex flex-column gap-3">
 
-    {{-- ── Stats row ─────────────────────────────────────── --}}
-    <div class="col-6 col-md-3">
-        <div class="card p-3 text-center">
-            <div class="fs-2 fw-bold text-rc">{{ $stats['posts'] }}</div>
-            <div class="text-muted small">Plant Posts</div>
-        </div>
-    </div>
-    <div class="col-6 col-md-3">
-        <div class="card p-3 text-center">
-            <div class="fs-2 fw-bold text-rc">{{ $stats['collections'] }}</div>
-            <div class="text-muted small">Collections</div>
-        </div>
-    </div>
-    <div class="col-6 col-md-3">
-        <div class="card p-3 text-center">
-            <div class="fs-2 fw-bold text-rc">{{ $stats['plants'] }}</div>
-            <div class="text-muted small">Plants</div>
-        </div>
-    </div>
-    <div class="col-6 col-md-3">
-        <div class="card p-3 text-center">
-            <div class="fs-2 fw-bold text-rc">{{ $stats['growth_logs'] }}</div>
-            <div class="text-muted small">Growth Entries</div>
-        </div>
-    </div>
-
-    {{-- ── Quick action cards ─────────────────────────────── --}}
-    <div class="col-md-4">
-        <div class="card h-100 p-4 text-center d-flex flex-column">
-            <div style="font-size:2.5rem;">👤</div>
-            <h5 class="mt-2 fw-bold text-rc">My Profile</h5>
-            <p class="text-muted small flex-grow-1">Update your bio, location, and photo.</p>
-            <a href="{{ route('profile.show') }}" class="btn btn-rc">View Profile</a>
-        </div>
-    </div>
-
-    <div class="col-md-4">
-        <div class="card h-100 p-4 text-center d-flex flex-column">
-            <div style="font-size:2.5rem;">🪴</div>
-            <h5 class="mt-2 fw-bold text-rc">My Garden</h5>
-            <p class="text-muted small flex-grow-1">Manage your plant collections and track growth.</p>
-            <a href="{{ route('collections.index') }}" class="btn btn-rc">Open Garden</a>
-        </div>
-    </div>
-
-    <div class="col-md-4">
-        <div class="card h-100 p-4 text-center d-flex flex-column">
-            <div style="font-size:2.5rem;">🌱</div>
-            <h5 class="mt-2 fw-bold text-rc">Plant Posts</h5>
-            <p class="text-muted small flex-grow-1">Share your plants with the community.</p>
-            <a href="{{ route('posts.index') }}" class="btn btn-rc">Browse Posts</a>
-        </div>
-    </div>
-
-    {{-- ── Feature 9 & 12 cards ────────────────────────────── --}}
-    <div class="col-md-6">
-        <div class="card h-100 p-4 text-center d-flex flex-column"
-             style="background: linear-gradient(135deg,#2d6a4f,#52b788); color:#fff;">
-            <div style="font-size:2.5rem;">🔍</div>
-            <h5 class="mt-2 fw-bold">Search & Discover</h5>
-            <p class="small flex-grow-1 opacity-75">Find users, plants, and community posts by keyword.</p>
-            <a href="{{ route('search.index') }}" class="btn btn-light fw-bold">Search Now</a>
-        </div>
-    </div>
-
-    <div class="col-md-6">
-        <div class="card h-100 p-4 text-center d-flex flex-column"
-             style="background: linear-gradient(135deg,#40916c,#74c69d); color:#fff;">
-            <div style="font-size:2.5rem;">📰</div>
-            <h5 class="mt-2 fw-bold">My Feed</h5>
-            <p class="small flex-grow-1 opacity-75">See recent posts from people you follow.</p>
-            <a href="{{ route('feed.index') }}" class="btn btn-light fw-bold">Open Feed</a>
-        </div>
-    </div>
-
-    {{-- ── Feature 6, 7 & 17 cards ─────────────────────────── --}}
-    <div class="col-md-4">
-        <div class="card h-100 p-4 text-center d-flex flex-column">
-            <div style="font-size:2.5rem;">🛍️</div>
-            <h5 class="mt-2 fw-bold text-rc">Plant Marketplace</h5>
-            <p class="text-muted small flex-grow-1">Create, edit, and browse plant or seed listings.</p>
-            <a href="{{ route('listings.index') }}" class="btn btn-rc">Browse Marketplace</a>
-        </div>
-    </div>
-
-    <div class="col-md-4">
-        <div class="card h-100 p-4 text-center d-flex flex-column">
-            <div style="font-size:2.5rem;">🔄</div>
-            <h5 class="mt-2 fw-bold text-rc">Plant & Seed Exchange</h5>
-            <p class="text-muted small flex-grow-1">Send, accept, or decline plant and seed trade offers.</p>
-            <a href="{{ route('exchanges.index') }}" class="btn btn-rc">Manage Exchanges</a>
-        </div>
-    </div>
-
-    <div class="col-md-4">
-        <div class="card h-100 p-4 text-center d-flex flex-column">
-            <div style="font-size:2.5rem;">🏡</div>
-            <h5 class="mt-2 fw-bold text-rc">Plant Adoption</h5>
-            <p class="text-muted small flex-grow-1">List plants for rehoming and manage adoption requests.</p>
-            <a href="{{ route('adoptions.index') }}" class="btn btn-rc">Adoption Hub</a>
-        </div>
-    </div>
-
-    {{-- ── Feature 8, 15 & 19 cards ────────────────────────── --}}
-    @php
-        $dashUnreadMessages = auth()->user()->unreadMessagesCount();
-        $dashUnreadNotifications = auth()->user()->unreadNotificationsCount();
-    @endphp
-    <div class="col-md-4">
-        <div class="card h-100 p-4 text-center d-flex flex-column">
-            <div style="font-size:2.5rem;">🌾</div>
-            <h5 class="mt-2 fw-bold text-rc">Plant Requests</h5>
-            <p class="text-muted small flex-grow-1">Request specific plants or seeds and respond to community needs.</p>
-            <a href="{{ route('plant-requests.index') }}" class="btn btn-rc">View Requests</a>
-        </div>
-    </div>
-
-    <div class="col-md-4">
-        <div class="card h-100 p-4 text-center d-flex flex-column">
-            <div style="font-size:2.5rem;">✉️</div>
-            <h5 class="mt-2 fw-bold text-rc">
-                Messages
-                @if($dashUnreadMessages > 0)
-                    <span class="badge bg-danger rounded-pill align-middle fs-6">{{ $dashUnreadMessages }}</span>
-                @endif
-            </h5>
-            <p class="text-muted small flex-grow-1">Send and receive private messages with other members.</p>
-            <a href="{{ route('messages.index') }}" class="btn btn-rc">Open Inbox</a>
-        </div>
-    </div>
-
-    <div class="col-md-4">
-        <div class="card h-100 p-4 text-center d-flex flex-column">
-            <div style="font-size:2.5rem;">🔔</div>
-            <h5 class="mt-2 fw-bold text-rc">
-                Notifications
-                @if($dashUnreadNotifications > 0)
-                    <span class="badge bg-warning text-dark rounded-pill align-middle fs-6">{{ $dashUnreadNotifications }}</span>
-                @endif
-            </h5>
-            <p class="text-muted small flex-grow-1">Check likes, comments, requests, and updates in one place.</p>
-            <a href="{{ route('notifications.index') }}" class="btn btn-rc">View Updates</a>
-        </div>
-    </div>
-
-    {{-- ── Feature 13, 14 & 18 cards ───────────────────────── --}}
-    <div class="col-md-6">
-        <div class="card h-100 p-4 text-center d-flex flex-column">
-            <div style="font-size:2.5rem;">🏪</div>
-            <h5 class="mt-2 fw-bold text-rc">Nurseries & Reviews</h5>
-            <p class="text-muted small flex-grow-1">Explore verified nurseries, leave ratings & reviews, or manage your business profile.</p>
-            <div class="d-flex justify-content-center gap-2 flex-wrap">
-                <a href="{{ route('nurseries.index') }}" class="btn btn-rc">Browse Nurseries</a>
-                @if(auth()->user()->role !== 'admin')
-                    <a href="{{ auth()->user()->nurseryProfile ? route('nursery.manage') : route('nursery.apply') }}"
-                       class="btn btn-rc-outline">
-                        {{ auth()->user()->nurseryProfile ? 'Manage Mine' : 'Register Nursery' }}
-                    </a>
-                @endif
-            </div>
-        </div>
-    </div>
-
-    <div class="col-md-6">
-        <div class="card h-100 p-4 text-center d-flex flex-column">
-            <div style="font-size:2.5rem;">🩺</div>
-            <h5 class="mt-2 fw-bold text-rc">Plant Health Cases</h5>
-            <p class="text-muted small flex-grow-1">Diagnose sick plants, post recovery updates, and get advice from growers and nurseries.</p>
-            <div class="d-flex justify-content-center gap-2 flex-wrap">
-                <a href="{{ route('health-cases.index') }}" class="btn btn-rc">Browse Cases</a>
-                <a href="{{ route('health-cases.create') }}" class="btn btn-rc-outline">Report Issue</a>
-            </div>
-        </div>
-    </div>
-
-    {{-- ── Recent plants preview ──────────────────────────── --}}
-    @if($recentPlants->isNotEmpty())
-    <div class="col-12">
-        <div class="card">
-            <div class="card-header-rc p-3 d-flex justify-content-between align-items-center">
-                <h6 class="mb-0 text-white fw-bold">
-                    <i class="bi bi-flower1 me-2"></i>Recently Added Plants
-                </h6>
-                <a href="{{ route('collections.index') }}" class="btn btn-light btn-sm">
-                    View All
+            {{-- Mini profile card --}}
+            <div class="card p-3 text-center">
+                <a href="{{ route('profile.show') }}" class="text-decoration-none text-dark">
+                    @if($me->profile_picture)
+                        <img src="{{ chr(47) . $me->profile_picture }}"
+                             class="rounded-circle mb-2 border border-3"
+                             style="width:72px; height:72px; object-fit:cover; border-color: var(--rc-green-light) !important;"
+                             alt="{{ $me->name }}">
+                    @else
+                        <div class="rounded-circle bg-rc-light text-rc d-flex align-items-center justify-content-center mx-auto mb-2"
+                             style="width:72px; height:72px; font-size:2rem;">
+                            <i class="bi bi-person"></i>
+                        </div>
+                    @endif
+                    <h6 class="fw-bold mb-0">{{ $me->name }}</h6>
                 </a>
-            </div>
-            <div class="card-body p-0">
-                <div class="row g-0">
-                    @foreach($recentPlants as $plant)
-                    <div class="col-md-4 {{ !$loop->last ? 'border-end' : '' }}">
-                        <div class="p-3 d-flex align-items-center gap-3">
-                            @if($plant->photo_url)
-                                <img src="{{ '/' . $plant->photo_url }}"
-                                     class="rounded-circle flex-shrink-0"
-                                     style="width:52px; height:52px; object-fit:cover;" alt="{{ $plant->name }}">
-                            @else
-                                <div class="rounded-circle bg-rc-light flex-shrink-0 d-flex align-items-center justify-content-center"
-                                     style="width:52px; height:52px; font-size:1.4rem;">🌿</div>
-                            @endif
-                            <div class="overflow-hidden">
-                                <div class="fw-semibold text-rc text-truncate">{{ $plant->name }}</div>
-                                <div class="text-muted small text-truncate">
-                                    {{ $plant->species ?: $plant->collection->name }}
-                                </div>
-                                <a href="{{ route('plants.show', $plant) }}" class="btn btn-rc btn-sm py-0 mt-1">
-                                    View →
-                                </a>
-                            </div>
+                @if($me->location)
+                    <div class="text-muted small mt-1">
+                        <i class="bi bi-geo-alt me-1 text-rc"></i>{{ $me->location }}
+                    </div>
+                @endif
+
+                <hr class="my-3">
+
+                <div class="row g-2 text-center">
+                    <div class="col-6">
+                        <div class="bg-light rounded p-2">
+                            <div class="fw-bold text-rc">{{ $stats['posts'] }}</div>
+                            <div class="text-muted" style="font-size:.72rem;">Posts</div>
                         </div>
                     </div>
-                    @endforeach
+                    <div class="col-6">
+                        <div class="bg-light rounded p-2">
+                            <div class="fw-bold text-rc">{{ $stats['plants'] }}</div>
+                            <div class="text-muted" style="font-size:.72rem;">Plants</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="bg-light rounded p-2">
+                            <div class="fw-bold text-rc">{{ $stats['collections'] }}</div>
+                            <div class="text-muted" style="font-size:.72rem;">Collections</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="bg-light rounded p-2">
+                            <div class="fw-bold text-rc">{{ $stats['growth_logs'] }}</div>
+                            <div class="text-muted" style="font-size:.72rem;">Growth Logs</div>
+                        </div>
+                    </div>
                 </div>
             </div>
+
+            {{-- Navigation shortcuts --}}
+            <div class="card p-2">
+                <a href="{{ route('feed.index') }}" class="sidebar-link">
+                    <i class="bi bi-rss"></i> My Feed
+                </a>
+                <a href="{{ route('posts.index') }}" class="sidebar-link">
+                    <i class="bi bi-images"></i> Plant Posts
+                </a>
+                <a href="{{ route('collections.index') }}" class="sidebar-link">
+                    <i class="bi bi-collection"></i> My Garden
+                </a>
+                <a href="{{ route('listings.index') }}" class="sidebar-link">
+                    <i class="bi bi-bag"></i> Marketplace
+                </a>
+                <a href="{{ route('exchanges.index') }}" class="sidebar-link">
+                    <i class="bi bi-arrow-left-right"></i> Exchanges
+                </a>
+                <a href="{{ route('adoptions.index') }}" class="sidebar-link">
+                    <i class="bi bi-house-heart"></i> Adoptions
+                </a>
+                <a href="{{ route('plant-requests.index') }}" class="sidebar-link">
+                    <i class="bi bi-bag-heart"></i> Plant Requests
+                </a>
+                <a href="{{ route('health-cases.index') }}" class="sidebar-link">
+                    <i class="bi bi-heart-pulse"></i> Health Cases
+                </a>
+                <a href="{{ route('nurseries.index') }}" class="sidebar-link">
+                    <i class="bi bi-shop"></i> Nurseries
+                </a>
+                <a href="{{ route('search.index') }}" class="sidebar-link">
+                    <i class="bi bi-search"></i> Search &amp; Discover
+                </a>
+                <a href="{{ route('help.index') }}" class="sidebar-link">
+                    <i class="bi bi-life-preserver"></i> Ask Help
+                </a>
+            </div>
+
         </div>
     </div>
-    @else
-    <div class="col-12">
-        <div class="card p-4 text-center">
-            <div style="font-size:3rem;">🌱</div>
-            <h6 class="mt-2 text-muted">No plants yet — start building your garden!</h6>
-            <a href="{{ route('collections.create') }}" class="btn btn-rc btn-sm mt-2">
-                <i class="bi bi-plus-circle me-1"></i>Create First Collection
-            </a>
+
+    {{-- ══════════ CENTER COLUMN: Composer + Community Feed ══════════ --}}
+    <div class="col-lg-6">
+
+        {{-- Composer box --}}
+        <div class="card p-3 mb-3">
+            <div class="d-flex align-items-center gap-2 mb-3">
+                @if($me->profile_picture)
+                    <img src="{{ chr(47) . $me->profile_picture }}" class="avatar-sm flex-shrink-0" alt="{{ $me->name }}">
+                @else
+                    <div class="avatar-sm bg-rc-light text-rc d-flex align-items-center justify-content-center flex-shrink-0">
+                        <i class="bi bi-person"></i>
+                    </div>
+                @endif
+                <a href="{{ route('posts.create') }}" class="composer-pill">
+                    Share what's growing today, {{ Str::words($me->name, 1, '') }}...
+                </a>
+            </div>
+            <div class="d-flex justify-content-around border-top pt-2 gap-2">
+                <a href="{{ route('posts.create') }}" class="btn btn-sm btn-light flex-grow-1 text-muted fw-semibold">
+                    <i class="bi bi-image text-rc me-1"></i>Photo Post
+                </a>
+                <a href="{{ route('collections.index') }}" class="btn btn-sm btn-light flex-grow-1 text-muted fw-semibold">
+                    <i class="bi bi-flower1 text-rc me-1"></i>Log Plant
+                </a>
+                <a href="{{ route('health-cases.create') }}" class="btn btn-sm btn-light flex-grow-1 text-muted fw-semibold">
+                    <i class="bi bi-heart-pulse text-danger me-1"></i>Health Issue
+                </a>
+            </div>
+        </div>
+
+        {{-- Feed heading --}}
+        <div class="d-flex justify-content-between align-items-center mb-2 px-1">
+            <h6 class="fw-bold text-rc mb-0">Community Activity</h6>
+            <a href="{{ route('posts.index') }}" class="small text-rc text-decoration-none fw-semibold">See all posts</a>
+        </div>
+
+        {{-- Community post cards --}}
+        @forelse($recentPosts as $post)
+            @php $liked = $post->isLikedBy($me); @endphp
+            <div class="card mb-3">
+                <div class="card-body p-3">
+                    {{-- Author header --}}
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <a href="{{ route('users.profile', $post->user) }}" class="d-flex align-items-center gap-2 text-decoration-none text-dark">
+                            @if($post->user->profile_picture)
+                                <img src="{{ chr(47) . $post->user->profile_picture }}" class="avatar-sm" alt="{{ $post->user->name }}">
+                            @else
+                                <div class="avatar-sm bg-rc-light text-rc d-flex align-items-center justify-content-center">
+                                    <i class="bi bi-flower1"></i>
+                                </div>
+                            @endif
+                            <div>
+                                <div class="fw-semibold small">{{ $post->user->name }}</div>
+                                <div class="text-muted" style="font-size:.75rem;">
+                                    {{ $post->created_at->diffForHumans() }}
+                                    @if($post->user->location)
+                                        &middot; {{ $post->user->location }}
+                                    @endif
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    {{-- Caption --}}
+                    <p class="mb-2">{{ $post->caption }}</p>
+
+                    {{-- Image --}}
+                    @if($post->image_url)
+                        <img src="{{ chr(47) . $post->image_url }}" class="feed-img mb-2" alt="plant photo">
+                    @endif
+
+                    {{-- Action bar --}}
+                    <div class="d-flex align-items-center gap-2 border-top pt-2 mt-2">
+                        <button type="button"
+                                class="btn btn-sm btn-outline-secondary flex-grow-1 feed-like-btn {{ $liked ? 'liked' : '' }}"
+                                onclick="toggleFeedLike({{ $post->id }}, this)">
+                            <i class="bi bi-heart{{ $liked ? '-fill' : '' }} me-1"></i>
+                            <span class="like-count">{{ $post->likes_count }}</span> Like
+                        </button>
+                        <a href="{{ route('posts.index') }}" class="btn btn-sm btn-outline-secondary flex-grow-1">
+                            <i class="bi bi-chat me-1"></i>{{ $post->comments_count }} Comments
+                        </a>
+                    </div>
+                </div>
+            </div>
+        @empty
+            <div class="card p-5 text-center">
+                <div class="text-rc mb-2" style="font-size:2.5rem;"><i class="bi bi-flower2"></i></div>
+                <h6 class="fw-bold mb-1">No community posts yet</h6>
+                <p class="text-muted small mb-3">Be the first to share a photo of what you're growing.</p>
+                <a href="{{ route('posts.create') }}" class="btn btn-rc btn-sm">Create First Post</a>
+            </div>
+        @endforelse
+    </div>
+
+    {{-- ══════════ RIGHT SIDEBAR: Alerts, Plants, Nurseries ══════════ --}}
+    <div class="col-lg-3">
+        <div class="sidebar-sticky d-flex flex-column gap-3">
+
+            {{-- Inbox & Alerts --}}
+            <div class="card p-3">
+                <h6 class="fw-bold text-rc mb-2">Updates</h6>
+                <a href="{{ route('messages.index') }}" class="d-flex justify-content-between align-items-center sidebar-link px-2">
+                    <span><i class="bi bi-envelope me-2"></i>Messages</span>
+                    @if($dashUnreadMessages > 0)
+                        <span class="badge bg-danger rounded-pill">{{ $dashUnreadMessages }}</span>
+                    @endif
+                </a>
+                <a href="{{ route('notifications.index') }}" class="d-flex justify-content-between align-items-center sidebar-link px-2">
+                    <span><i class="bi bi-bell me-2"></i>Notifications</span>
+                    @if($dashUnreadNotifications > 0)
+                        <span class="badge bg-warning text-dark rounded-pill">{{ $dashUnreadNotifications }}</span>
+                    @endif
+                </a>
+            </div>
+
+            {{-- Recently Added Plants --}}
+            <div class="card p-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h6 class="fw-bold text-rc mb-0">My Recent Plants</h6>
+                    <a href="{{ route('collections.index') }}" class="small text-rc text-decoration-none">All</a>
+                </div>
+                @forelse($recentPlants as $plant)
+                    <a href="{{ route('plants.show', $plant) }}"
+                       class="d-flex align-items-center gap-2 text-decoration-none text-dark p-2 rounded hover-bg {{ !$loop->last ? 'border-bottom' : '' }}">
+                        @if($plant->photo_url)
+                            <img src="{{ chr(47) . $plant->photo_url }}"
+                                 class="rounded flex-shrink-0"
+                                 style="width:42px; height:42px; object-fit:cover;" alt="{{ $plant->name }}">
+                        @else
+                            <div class="rounded bg-rc-light text-rc flex-shrink-0 d-flex align-items-center justify-content-center"
+                                 style="width:42px; height:42px;">
+                                <i class="bi bi-flower1"></i>
+                            </div>
+                        @endif
+                        <div class="overflow-hidden">
+                            <div class="fw-semibold small text-truncate">{{ $plant->name }}</div>
+                            <div class="text-muted text-truncate" style="font-size:.75rem;">
+                                {{ $plant->species ?: $plant->collection->name }}
+                            </div>
+                        </div>
+                    </a>
+                @empty
+                    <div class="text-center py-3">
+                        <div class="text-rc mb-1" style="font-size:1.8rem;"><i class="bi bi-flower2"></i></div>
+                        <p class="text-muted small mb-2">No plants added yet.</p>
+                        <a href="{{ route('collections.create') }}" class="btn btn-rc btn-sm w-100">Create Collection</a>
+                    </div>
+                @endforelse
+            </div>
+
+            {{-- Nurseries card --}}
+            <div class="card p-3">
+                <h6 class="fw-bold text-rc mb-2">Nurseries</h6>
+                <p class="text-muted small mb-2">Explore verified nurseries or manage your nursery profile.</p>
+                <div class="d-grid gap-2">
+                    <a href="{{ route('nurseries.index') }}" class="btn btn-rc btn-sm">Browse Nurseries</a>
+                    @if($me->role !== 'admin')
+                        <a href="{{ $me->nurseryProfile ? route('nursery.manage') : route('nursery.apply') }}"
+                           class="btn btn-rc-outline btn-sm">
+                            {{ $me->nurseryProfile ? 'Manage My Nursery' : 'Register Nursery' }}
+                        </a>
+                    @endif
+                </div>
+            </div>
+
         </div>
     </div>
-    @endif
 
 </div>
 @endsection
+
+@push('scripts')
+<script>
+function toggleFeedLike(postId, btn) {
+    fetch(`/posts/${postId}/like`, {
+        method: 'POST',
+        headers: {
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+            'Accept': 'application/json',
+        }
+    })
+    .then(r => r.json())
+    .then(data => {
+        btn.querySelector('.like-count').textContent = data.count;
+        const icon = btn.querySelector('i');
+        if (data.liked) {
+            btn.classList.add('liked');
+            icon.className = 'bi bi-heart-fill me-1';
+        } else {
+            btn.classList.remove('liked');
+            icon.className = 'bi bi-heart me-1';
+        }
+    });
+}
+</script>
+@endpush

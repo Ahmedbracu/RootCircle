@@ -109,6 +109,11 @@ class AppNotification extends Model
             'nursery_review'         => 'bi-star-fill text-warning',
             'nursery_verified'       => 'bi-patch-check-fill text-success',
             'nursery_rejected'       => 'bi-shield-x text-danger',
+            'report_resolved'        => 'bi-check-circle-fill text-success',
+            'report_dismissed'       => 'bi-info-circle-fill text-secondary',
+            'post_removed'           => 'bi-trash-fill text-danger',
+            'post_restored'          => 'bi-arrow-counterclockwise text-success',
+            'help_reply'             => 'bi-life-preserver text-rc',
             default                  => 'bi-bell-fill text-rc',
         };
     }
@@ -133,6 +138,11 @@ class AppNotification extends Model
             'nursery_review'         => 'Nursery Review',
             'nursery_verified'       => 'Nursery Verified',
             'nursery_rejected'       => 'Nursery Update',
+            'report_resolved'        => 'Report Resolved',
+            'report_dismissed'       => 'Report Dismissed',
+            'post_removed'           => 'Post Removed',
+            'post_restored'          => 'Post Restored',
+            'help_reply'             => 'Admin Help Reply',
             default                  => 'Update',
         };
     }

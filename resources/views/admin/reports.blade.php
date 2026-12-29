@@ -111,26 +111,36 @@
             @endif
 
             @if($report->status === 'pending')
-                <form method="POST" action="{{ route('admin.reports.resolve', $report) }}" class="row g-2 align-items-center">
+                <form method="POST" action="{{ route('admin.reports.resolve', $report) }}" class="mt-2">
                     @csrf
-                    <div class="col-md-6">
-                        <input type="text" name="admin_note" class="form-control form-control-sm"
-                               placeholder="Optional admin note...">
-                    </div>
-                    <div class="col-md-6 d-flex gap-2 justify-content-md-end flex-wrap">
-                        @if($target)
-                            <button type="submit" name="action" value="remove_content"
-                                    class="btn btn-sm btn-danger"
-                                    onclick="return confirm('Remove the reported {{ strtolower($typeLabel) }} and resolve this report?')">
-                                <i class="bi bi-trash me-1"></i>Remove Content &amp; Resolve
+                    <div class="row g-2 align-items-center">
+                        <div class="col-md-6">
+                            <input type="text" name="admin_note" class="form-control form-control-sm"
+                                   placeholder="Message / note to reporter (e.g. why dismissed or action taken)...">
+                        </div>
+                        <div class="col-md-6 d-flex gap-2 justify-content-md-end flex-wrap">
+                            @if($target)
+                                <button type="submit" name="action" value="remove_content"
+                                        class="btn btn-sm btn-danger"
+                                        onclick="return confirm('Remove the reported {{ strtolower($typeLabel) }} and resolve this report?')">
+                                    <i class="bi bi-trash me-1"></i>Remove Content &amp; Resolve
+                                </button>
+                            @endif
+                            <button type="submit" name="action" value="resolve" class="btn btn-sm btn-rc">
+                                <i class="bi bi-check-lg me-1"></i>Resolve
                             </button>
-                        @endif
-                        <button type="submit" name="action" value="resolve" class="btn btn-sm btn-rc">
-                            <i class="bi bi-check-lg me-1"></i>Resolve
-                        </button>
-                        <button type="submit" name="action" value="dismiss" class="btn btn-sm btn-outline-secondary">
-                            Dismiss
-                        </button>
+                            <button type="submit" name="action" value="dismiss" class="btn btn-sm btn-outline-secondary">
+                                Dismiss
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-check mt-2">
+                        <input class="form-check-input" type="checkbox" name="notify_reporter" value="1"
+                               id="notify-reporter-{{ $report->id }}" checked>
+                        <label class="form-check-label small text-muted" for="notify-reporter-{{ $report->id }}">
+                            Send a notification (including the note above) to
+                            <strong>{{ $report->reporter?->name ?? 'the reporter' }}</strong>
+                        </label>
                     </div>
                 </form>
             @endif
@@ -138,7 +148,7 @@
     </div>
 @empty
     <div class="card p-5 text-center text-muted">
-        <div style="font-size:2.5rem;">🛡️</div>
+        <div style="font-size:2.5rem;"><i class="bi bi-shield-check text-rc"></i></div>
         <p class="mt-2 mb-0">No {{ $status === 'all' ? '' : $status }} reports found.</p>
     </div>
 @endforelse

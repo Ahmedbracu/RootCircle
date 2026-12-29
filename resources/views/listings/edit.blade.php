@@ -35,9 +35,9 @@
                             <label for="type" class="form-label fw-semibold">Listing Type <span class="text-danger">*</span></label>
                             @php $selectedType = old('type', $listing->type); @endphp
                             <select name="type" id="type" class="form-select @error('type') is-invalid @enderror" required>
-                                <option value="sale" {{ $selectedType === 'sale' ? 'selected' : '' }}>🛍️ For Sale</option>
-                                <option value="exchange" {{ $selectedType === 'exchange' ? 'selected' : '' }}>🔄 For Exchange</option>
-                                <option value="adoption" {{ $selectedType === 'adoption' ? 'selected' : '' }}>🏡 For Adoption / Rehoming</option>
+                                <option value="sale" {{ $selectedType === 'sale' ? 'selected' : '' }}>For Sale</option>
+                                <option value="exchange" {{ $selectedType === 'exchange' ? 'selected' : '' }}>For Exchange</option>
+                                <option value="adoption" {{ $selectedType === 'adoption' ? 'selected' : '' }}>For Adoption / Rehoming</option>
                             </select>
                             @error('type')
                                 <div class="invalid-feedback">{{ $message }}</div>

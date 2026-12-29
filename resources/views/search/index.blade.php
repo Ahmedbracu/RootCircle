@@ -65,7 +65,7 @@
 
         {{-- Type filter pills --}}
         <div class="d-flex gap-2 mt-3 flex-wrap">
-            @foreach(['all' => '🔍 All', 'users' => '👥 Users', 'plants' => '🌿 Plants', 'posts' => '📸 Posts'] as $key => $label)
+            @foreach(['all' => 'All', 'users' => 'Users', 'plants' => 'Plants', 'posts' => 'Posts'] as $key => $label)
                 <span class="badge rounded-pill border border-white type-pill px-3 py-2
                              {{ $type === $key ? 'active' : 'text-white' }}"
                       style="{{ $type !== $key ? 'background:rgba(255,255,255,.2)' : '' }}"
@@ -80,14 +80,14 @@
 {{-- ── Results ── --}}
 @if($query === '')
     <div class="text-center py-5 text-muted">
-        <div style="font-size:4rem;">🔍</div>
+        <div style="font-size:4rem;"><i class="bi bi-search text-rc"></i></div>
         <h5 class="mt-3">Type something to search</h5>
         <p>Search for community members, plants, or posts by keyword.</p>
     </div>
 
 @elseif($users->isEmpty() && $plants->isEmpty() && $posts->isEmpty())
     <div class="text-center py-5 text-muted">
-        <div style="font-size:4rem;">😕</div>
+        <div style="font-size:4rem;"><i class="bi bi-search text-muted"></i></div>
         <h5 class="mt-3">No results for "{{ $query }}"</h5>
         <p>Try a different keyword or broaden your search type.</p>
     </div>
@@ -111,7 +111,7 @@
                                  style="width:64px; height:64px; object-fit:cover;" alt="avatar">
                         @else
                             <div class="rounded-circle bg-rc-light mx-auto mb-2 d-flex align-items-center justify-content-center"
-                                 style="width:64px; height:64px; font-size:1.6rem;">🌿</div>
+                                 style="width:64px; height:64px; font-size:1.6rem;"><i class="bi bi-flower1 text-rc"></i></div>
                         @endif
                         <div class="fw-semibold text-dark">{{ $u->name }}</div>
                         @if($u->location)
@@ -127,7 +127,7 @@
                             <form method="POST" action="{{ route('users.follow', $u) }}" class="mt-2">
                                 @csrf
                                 <button type="submit" class="btn btn-sm {{ $isFollowing ? 'btn-rc' : 'btn-rc-outline' }} w-100" style="font-size:.75rem;">
-                                    {{ $isFollowing ? '✓ Following' : '+ Follow' }}
+                                    {{ $isFollowing ? 'Following' : '+ Follow' }}
                                 </button>
                             </form>
                         @endif
@@ -156,7 +156,7 @@
                                  class="card-img-top" style="height:140px; object-fit:cover;" alt="{{ $plant->name }}">
                         @else
                             <div class="bg-rc-light d-flex align-items-center justify-content-center"
-                                 style="height:140px; font-size:3rem; border-radius: 12px 12px 0 0;">🌿</div>
+                                 style="height:140px; font-size:3rem; border-radius: 12px 12px 0 0;"><i class="bi bi-flower1 text-rc"></i></div>
                         @endif
                         <div class="card-body p-3">
                             <div class="fw-semibold text-dark">{{ $plant->name }}</div>
@@ -199,7 +199,7 @@
                             @if($post->user->profile_picture)
                                 <img src="{{ '/' . $post->user->profile_picture }}" class="avatar-sm" alt="avatar">
                             @else
-                                <div class="avatar-sm bg-rc-light d-flex align-items-center justify-content-center" style="font-size:.9rem;">🌿</div>
+                                <div class="avatar-sm bg-rc-light d-flex align-items-center justify-content-center" style="font-size:.9rem;"><i class="bi bi-flower1 text-rc"></i></div>
                             @endif
                             <div>
                                 <a href="{{ route('users.profile', $post->user) }}" class="fw-semibold small text-dark text-decoration-none">

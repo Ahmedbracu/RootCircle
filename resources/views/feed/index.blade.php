@@ -73,14 +73,14 @@
 @if($posts->isEmpty())
     <div class="empty-state">
         @if($tab === 'following')
-            <div style="font-size:4rem;">🌱</div>
+            <div style="font-size:4rem;"><i class="bi bi-flower2 text-rc"></i></div>
             <h5 class="mt-3">Nothing in your feed yet</h5>
             <p>Follow other gardeners to see their posts here!</p>
             <a href="{{ route('search.index') }}" class="btn btn-rc mt-2">
                 <i class="bi bi-search me-1"></i>Discover People to Follow
             </a>
         @else
-            <div style="font-size:4rem;">🌿</div>
+            <div style="font-size:4rem;"><i class="bi bi-flower1 text-rc"></i></div>
             <h5 class="mt-3">No community posts yet</h5>
             <p>Be the first to share a plant with the community!</p>
             <a href="{{ route('posts.create') }}" class="btn btn-rc mt-2">
@@ -103,7 +103,7 @@
                             @if($post->user->profile_picture)
                                 <img src="{{ '/' . $post->user->profile_picture }}" class="avatar-sm" alt="avatar">
                             @else
-                                <div class="avatar-sm bg-rc-light d-flex align-items-center justify-content-center" style="font-size:1.1rem;">🌿</div>
+                                <div class="avatar-sm bg-rc-light d-flex align-items-center justify-content-center" style="font-size:1.1rem;"><i class="bi bi-flower1 text-rc"></i></div>
                             @endif
                             <div>
                                 <div class="fw-semibold">{{ $post->user->name }}</div>
@@ -124,7 +124,7 @@
                                 <button type="submit"
                                         class="btn btn-sm {{ $isFollowing ? 'btn-rc' : 'btn-rc-outline' }}"
                                         style="font-size:.75rem; padding:3px 12px;">
-                                    {{ $isFollowing ? '✓ Following' : '+ Follow' }}
+                                    {{ $isFollowing ? 'Following' : '+ Follow' }}
                                 </button>
                             </form>
                         @endif
